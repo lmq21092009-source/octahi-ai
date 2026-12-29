@@ -338,7 +338,8 @@
     }
 
     /* Keep foreground above subtle background */
-    #sidebar, #main-area, header, main, footer { position: relative; z-index: 1; }
+    main, footer, header { position: relative; z-index: 1; }
+    #sidebar { z-index: 40; }
 
     /* === Claude iOS Floating Popover Morph from '+' === */
     .octa-popover-overlay {
