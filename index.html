@@ -416,9 +416,9 @@
 
       const PROVIDER_MODELS = {
         groq: [
-          { id: 'llama-3.3-70b-versatile', label: 'Llama 3.3 70B (Thông minh nhất)' },
-          { id: 'qwen/qwen3-32b', label: 'Qwen 3 32B (Tiếng Việt rất tốt)' },
-          { id: 'llama-3.1-8b-instant', label: 'Llama 3.1 8B (Siêu nhanh)' }
+          { id: 'openai/gpt-oss-120b', label: 'GPT-OSS 120B (Mạnh nhất, miễn phí)' },
+          { id: 'qwen/qwen3.8-27b', label: 'Qwen 3.8 27B (Tiếng Việt rất tốt)' },
+          { id: 'openai/gpt-oss-20b', label: 'GPT-OSS 20B (Siêu nhanh 1000 tps)' }
         ],
         openrouter: [
           { id: 'meta-llama/llama-3.3-70b-instruct:free', label: 'Llama 3.3 70B (Miễn phí)' },
@@ -459,7 +459,7 @@
         stats: { xp: 0, goodFeedback: 0, asks: 0 },
         engine: {
           provider: 'local',
-          model: 'llama-3.3-70b-versatile',
+          model: 'openai/gpt-oss-120b',
           apiKey: '',
           systemPrompt: 'Bạn là OCTAHI AI, trợ lý AI thông minh, suy luận sâu, trả lời rõ ràng, tự nhiên và súc tích bằng tiếng Việt. Hãy ưu tiên sử dụng các kiến thức trong Bộ nhớ riêng của người dùng nếu liên quan.'
         },
@@ -521,6 +521,9 @@
 
       function shortModelName(id) {
         if (!id) return 'LLM';
+        if (id.includes('gpt-oss-120b')) return 'GPT-OSS 120B';
+        if (id.includes('gpt-oss-20b')) return 'GPT-OSS 20B';
+        if (id.includes('qwen3.8-27b')) return 'Qwen 3.8';
         if (id.includes('llama-3.3-70b')) return 'Llama 70B';
         if (id.includes('llama-3.1-8b')) return 'Llama 8B';
         if (id.includes('qwen3-235b')) return 'Qwen 235B';
@@ -1220,6 +1223,10 @@ Lưu ý nhỏ: hiện mình đang ở chế độ **Cục bộ** (chưa gắn Ke
       state.brain = loadJSON(STORAGE_KEY_BRAIN, []);
       state.stats = Object.assign(state.stats, loadJSON(STORAGE_KEY_STATS, {}));
       state.engine = Object.assign(state.engine, loadJSON(STORAGE_KEY_ENGINE, {}));
+      if (state.engine.provider === 'groq' && ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant', 'qwen/qwen3-32b', 'qwen/qwen3.6-27b'].includes(state.engine.model)) {
+        state.engine.model = 'openai/gpt-oss-120b';
+        saveJSON(STORAGE_KEY_ENGINE, state.engine);
+      }
       if (!state.convs.length) createConversation('Cuộc trò chuyện mới');
       else state.activeConvId = state.convs[0].id;
 
