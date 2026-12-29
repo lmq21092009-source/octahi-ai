@@ -106,8 +106,7 @@
       100% { transform: rotate(360deg) scale(1); }
     }
     .thinking-logo {
-      animation: octaSpinPulse 3.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-      box-shadow: 0 0 14px rgba(218, 178, 92, 0.45);
+      animation: iosGentleFloat 1.8s ease-in-out infinite;
     }
 
     @keyframes shimmerGold {
@@ -167,10 +166,184 @@
       .hero-logo-anim, .thinking-logo, .shimmer-text, .msg-user-anim, .msg-ai-anim,
       .stagger-1, .stagger-2, .stagger-3, .stagger-4, .stream-cursor { animation: none !important; }
     }
+
+    /* === Native iOS Friendly Motion System === */
+    .app-shell {
+      position: relative;
+      overflow: hidden;
+      background: #FAF9F6;
+    }
+
+    /* Ultra-subtle calm warm top glow (barely there, like Apple Notes/iMessage) */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(circle at 50% 18%, rgba(235, 224, 200, 0.36) 0%, transparent 58%);
+    }
+    .ambient-orb { display: none; }
+
+    /* Friendly calm iOS hero logo (no harsh strobe rings or glare) */
+    .hero-logo-stage {
+      position: relative;
+      width: 78px; height: 78px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.4rem;
+    }
+    .hero-ring { display: none; }
+    .hero-logo-core {
+      position: relative;
+      width: 76px; height: 76px;
+      border-radius: 22px;
+      box-shadow: 0 8px 24px rgba(28, 25, 23, 0.14), 0 1px 2px rgba(28, 25, 23, 0.08);
+      animation: iosGentleFloat 4.8s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+    }
+    .hero-logo-core:active {
+      transform: scale(0.9);
+    }
+    @keyframes iosGentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    /* Soft iOS spring reveal (clean, zero jarring blur) */
+    @keyframes iosReveal {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .stagger-1 { animation: iosReveal 0.45s cubic-bezier(0.25, 1, 0.5, 1) 0.02s both; }
+    .stagger-2 { animation: iosReveal 0.45s cubic-bezier(0.25, 1, 0.5, 1) 0.08s both; }
+    .stagger-3 { animation: iosReveal 0.45s cubic-bezier(0.25, 1, 0.5, 1) 0.14s both; }
+    .stagger-4 { animation: iosReveal 0.45s cubic-bezier(0.25, 1, 0.5, 1) 0.20s both; }
+
+    /* Native iOS frosted-glass sheets & modals (exact Apple spring curve) */
+    .octa-overlay {
+      opacity: 0;
+      background: rgba(28, 25, 23, 0.28);
+      backdrop-filter: saturate(140%) blur(6px);
+      -webkit-backdrop-filter: saturate(140%) blur(6px);
+      transition: opacity 0.28s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    .octa-overlay.is-open {
+      opacity: 1;
+    }
+    .octa-overlay > div {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: saturate(180%) blur(24px);
+      -webkit-backdrop-filter: saturate(180%) blur(24px);
+      transform: translateY(100%);
+      transition: transform 0.38s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    @media (min-width: 640px) {
+      .octa-overlay > div {
+        transform: translateY(18px) scale(0.96);
+        opacity: 0;
+        transition: transform 0.32s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.24s ease;
+      }
+      .octa-overlay.is-open > div {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+    }
+    .octa-overlay.is-open > div {
+      transform: translateY(0);
+    }
+
+    /* Smooth friendly stagger for tool rows */
+    #sheet-tools .sheet-item-anim {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.22s ease, background-color 0.16s ease;
+    }
+    #sheet-tools.is-open .sheet-item-anim {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    #sheet-tools.is-open .sheet-item-anim:nth-of-type(1) { transition-delay: 0.02s; }
+    #sheet-tools.is-open .sheet-item-anim:nth-of-type(2) { transition-delay: 0.045s; }
+    #sheet-tools.is-open .sheet-item-anim:nth-of-type(3) { transition-delay: 0.07s; }
+    #sheet-tools.is-open .sheet-item-anim:nth-of-type(4) { transition-delay: 0.095s; }
+    #sheet-tools.is-open .sheet-item-anim:nth-of-type(5) { transition-delay: 0.12s; }
+    #sheet-tools.is-open .sheet-item-anim:nth-of-type(6) { transition-delay: 0.145s; }
+    #sheet-tools.is-open .sheet-item-anim:nth-of-type(7) { transition-delay: 0.17s; }
+    #sheet-tools.is-open .sheet-item-anim:nth-of-type(8) { transition-delay: 0.195s; }
+
+    /* iMessage-style friendly message entrance */
+    @keyframes iMsgSend {
+      from { opacity: 0; transform: translateY(10px) scale(0.94); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes iMsgReply {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .msg-user-anim {
+      transform-origin: bottom right;
+      animation: iMsgSend 0.3s cubic-bezier(0.32, 0.72, 0, 1) both;
+    }
+    .msg-ai-anim {
+      animation: iMsgReply 0.32s cubic-bezier(0.25, 1, 0.5, 1) both;
+    }
+
+    /* Native iOS tactile press on buttons & cards */
+    button, .st {
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.18s ease, box-shadow 0.2s ease;
+    }
+    button:active:not(:disabled), .st:active {
+      transform: scale(0.96);
+    }
+
+    /* Friendly '+' rotation when tool sheet opens */
+    #btn-open-tools svg {
+      transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    #btn-open-tools.is-active svg {
+      transform: rotate(45deg);
+    }
+
+    /* Subtle iOS composer focus (calm, not flashy) */
+    .composer-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: saturate(180%) blur(18px);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+      transition: border-color 0.22s ease, box-shadow 0.26s ease;
+    }
+    .composer-card:focus-within {
+      border-color: #C7C2BA;
+      box-shadow: 0 8px 26px rgba(28, 25, 23, 0.08);
+    }
+    #btn-send.is-ready {
+      background: #1C1917;
+      transform: scale(1.04);
+      animation: none;
+    }
+
+    /* Calm header frosted glass */
+    .header-glass {
+      background: rgba(250, 249, 246, 0.82);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+    }
+
+    /* Smooth sidebar spring slide */
+    #sidebar {
+      transition: transform 0.36s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    #sidebar-backdrop {
+      transition: opacity 0.28s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    /* Keep foreground above subtle background */
+    #sidebar, #main-area, header, main, footer { position: relative; z-index: 1; }
   </style>
 </head>
 <body class="overflow-hidden selection:bg-amber-100 selection:text-stone-900">
   <div class="app-shell flex w-full overflow-hidden relative">
+    <div class="ambient-bg" aria-hidden="true"><div class="ambient-orb orb-1"></div><div class="ambient-orb orb-2"></div></div>
     <!-- Mobile Sidebar Backdrop -->
     <div id="sidebar-backdrop" class="hidden fixed inset-0 bg-stone-900/35 backdrop-blur-[2px] z-30 lg:hidden"></div>
 
@@ -294,7 +467,7 @@
   </div>
 
   <!-- Action Sheet: Tools -->
-  <div id="sheet-tools" class="hidden fixed inset-0 z-50 bg-stone-900/35 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+  <div id="sheet-tools" class="hidden octa-overlay fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="w-full sm:max-w-sm bg-white border-t sm:border border-stone-200 rounded-t-3xl sm:rounded-3xl p-4 space-y-1.5 shadow-2xl sheet-in safe-bottom">
       <div class="w-9 h-1 bg-stone-200 rounded-full mx-auto mb-3 sm:hidden"></div>
       <div class="text-xs font-semibold text-stone-400 px-3 pb-1">Công cụ của OCTA AI</div>
@@ -375,7 +548,7 @@
   </div>
 
   <!-- MODAL: Open-Source LLM Engine Setup (Groq / OpenRouter) -->
-  <div id="modal-engine" class="hidden fixed inset-0 z-50 bg-stone-900/40 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+  <div id="modal-engine" class="hidden octa-overlay fixed inset-0 z-50 bg-stone-900/40 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white border-t sm:border border-stone-200 rounded-t-3xl sm:rounded-3xl max-w-lg w-full max-h-[88dvh] flex flex-col shadow-2xl sheet-in safe-bottom">
       <div class="px-5 py-4 border-b border-stone-100 flex items-center justify-between">
         <div>
@@ -424,7 +597,7 @@
   </div>
 
   <!-- MODAL: Brain Manager & Teaching -->
-  <div id="modal-brain" class="hidden fixed inset-0 z-50 bg-stone-900/35 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+  <div id="modal-brain" class="hidden octa-overlay fixed inset-0 z-50 bg-stone-900/35 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white border-t sm:border border-stone-200 rounded-t-3xl sm:rounded-3xl max-w-lg w-full max-h-[86dvh] flex flex-col shadow-2xl sheet-in safe-bottom">
       <div class="px-5 py-4 border-b border-stone-100 flex items-center justify-between">
         <div>
@@ -454,7 +627,7 @@
   </div>
 
   <!-- MODAL: Teach Correction -->
-  <div id="modal-correct" class="hidden fixed inset-0 z-50 bg-stone-900/40 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+  <div id="modal-correct" class="hidden octa-overlay fixed inset-0 z-50 bg-stone-900/40 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white border-t sm:border border-stone-200 rounded-t-3xl sm:rounded-3xl max-w-md w-full p-5 space-y-3 shadow-2xl sheet-in safe-bottom">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-semibold text-stone-900">Dạy lại câu trả lời đúng</h3>
@@ -470,7 +643,7 @@
   </div>
 
   <!-- MODAL: Backup / Restore -->
-  <div id="modal-backup" class="hidden fixed inset-0 z-50 bg-stone-900/35 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+  <div id="modal-backup" class="hidden octa-overlay fixed inset-0 z-50 bg-stone-900/35 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white border-t sm:border border-stone-200 rounded-t-3xl sm:rounded-3xl max-w-md w-full p-5 space-y-3 shadow-2xl sheet-in safe-bottom">
       <div class="flex items-center justify-between">
         <h2 class="text-base font-semibold text-stone-900">Sao lưu &amp; Khôi phục não</h2>
@@ -484,7 +657,7 @@
   </div>
 
   <!-- MODAL: Confirm Reset -->
-  <div id="modal-confirm" class="hidden fixed inset-0 z-50 bg-stone-900/40 backdrop-blur-[2px] flex items-center justify-center p-4">
+  <div id="modal-confirm" class="hidden octa-overlay fixed inset-0 z-50 bg-stone-900/40 backdrop-blur-[2px] flex items-center justify-center p-4">
     <div class="bg-white border border-stone-200 rounded-3xl max-w-xs w-full p-5 space-y-4 shadow-2xl sheet-in">
       <div>
         <h3 class="text-base font-semibold text-stone-900">Xóa toàn bộ kiến thức?</h3>
@@ -498,7 +671,7 @@
   </div>
 
   <!-- MODAL: Live HTML/Code Preview -->
-  <div id="modal-preview" class="hidden fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+  <div id="modal-preview" class="hidden octa-overlay fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
     <div class="bg-white border border-stone-200 rounded-3xl max-w-4xl w-full h-[82dvh] flex flex-col overflow-hidden shadow-2xl sheet-in">
       <div class="px-4 py-3 border-b border-stone-200 flex items-center justify-between">
         <span class="text-sm font-semibold text-stone-900">Xem trước ứng dụng</span>
@@ -1099,7 +1272,11 @@ Lưu ý nhỏ: hiện mình đang ở chế độ **Cục bộ** (chưa gắn Ke
           const connected = state.engine.provider !== 'local' && state.engine.apiKey;
           box.innerHTML = `
             <div class="min-h-[60dvh] flex flex-col items-center justify-center text-center px-2 fade-up">
-              <div class="w-[76px] h-[76px] rounded-[22px] logo-mark hero-logo-anim mb-6 ring-1 ring-amber-400/25 stagger-1"></div>
+              <div class="hero-logo-stage stagger-1">
+                <div class="hero-ring"></div>
+                <div class="hero-ring hero-ring-2"></div>
+                <div class="logo-mark hero-logo-core ring-1 ring-amber-400/30"></div>
+              </div>
               <h1 class="text-[28px] sm:text-[34px] font-semibold tracking-tight text-stone-900 stagger-2">Hôm nay bạn cần gì?</h1>
               <p class="text-[14px] text-stone-500 mt-1.5 max-w-sm stagger-3">${connected ? `Đang chạy <strong>${escapeHtml(shortModelName(state.engine.model))}</strong> kèm bộ nhớ tự học riêng của bạn.` : 'Gắn não <strong>GPT-OSS 120B / Qwen 3.8 / DeepSeek</strong> miễn phí — tối giản, nhanh và thông minh.'}</p>
               <div class="mt-7 w-full max-w-md space-y-2 stagger-4">
@@ -1254,8 +1431,23 @@ Lưu ý nhỏ: hiện mình đang ở chế độ **Cục bộ** (chưa gắn Ke
         openModal('modal-engine');
       }
 
-      function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
-      function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('hidden');
+        void el.offsetWidth; // trigger reflow for smooth spring transition
+        el.classList.add('is-open');
+        if (id === 'sheet-tools') document.getElementById('btn-open-tools').classList.add('is-active');
+      }
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (!el || el.classList.contains('hidden')) return;
+        el.classList.remove('is-open');
+        if (id === 'sheet-tools') document.getElementById('btn-open-tools').classList.remove('is-active');
+        setTimeout(() => {
+          if (!el.classList.contains('is-open')) el.classList.add('hidden');
+        }, 360);
+      }
       function openSidebar() { document.getElementById('sidebar').classList.remove('-translate-x-full'); document.getElementById('sidebar-backdrop').classList.remove('hidden'); }
       function closeSidebar() { document.getElementById('sidebar').classList.add('-translate-x-full'); document.getElementById('sidebar-backdrop').classList.add('hidden'); }
 
@@ -1399,6 +1591,7 @@ Lưu ý nhỏ: hiện mình đang ở chế độ **Cục bộ** (chưa gắn Ke
       chatInput.addEventListener('input', () => {
         if (chatInput.value) chatInput.classList.remove('whitespace-nowrap','overflow-hidden','text-ellipsis');
         else chatInput.classList.add('whitespace-nowrap','overflow-hidden','text-ellipsis');
+        document.getElementById('btn-send').classList.toggle('is-ready', Boolean(chatInput.value.trim()));
         chatInput.style.height = 'auto'; chatInput.style.height = Math.min(128, chatInput.scrollHeight) + 'px';
       });
       chatInput.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); chatForm.requestSubmit(); } });
