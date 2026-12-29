@@ -339,6 +339,50 @@
 
     /* Keep foreground above subtle background */
     #sidebar, #main-area, header, main, footer { position: relative; z-index: 1; }
+
+    /* === Claude iOS Floating Popover Morph from '+' === */
+    .octa-popover-overlay {
+      background: rgba(28, 25, 23, 0.14);
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+    .octa-popover-overlay.is-open {
+      opacity: 1;
+    }
+    .octa-popover-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: saturate(200%) blur(28px);
+      -webkit-backdrop-filter: saturate(200%) blur(28px);
+      box-shadow: 0 20px 50px rgba(28, 25, 23, 0.16), 0 2px 8px rgba(28, 25, 23, 0.06);
+      transform-origin: 22px 100%;
+      transform: translateY(14px) scale(0.45);
+      opacity: 0;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+    .octa-popover-overlay.is-open .octa-popover-card {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+    .octa-popover-card .pop-item {
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.14s ease;
+    }
+    .octa-popover-overlay.is-open .pop-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .octa-popover-overlay.is-open .pop-item:nth-of-type(1) { transition-delay: 0.03s; }
+    .octa-popover-overlay.is-open .pop-item:nth-of-type(2) { transition-delay: 0.05s; }
+    .octa-popover-overlay.is-open .pop-item:nth-of-type(3) { transition-delay: 0.07s; }
+    .octa-popover-overlay.is-open .pop-item:nth-of-type(4) { transition-delay: 0.09s; }
+    .octa-popover-overlay.is-open .pop-item:nth-of-type(5) { transition-delay: 0.11s; }
+    .octa-popover-overlay.is-open .pop-item:nth-of-type(6) { transition-delay: 0.13s; }
+    .octa-popover-overlay.is-open .pop-item:nth-of-type(7) { transition-delay: 0.15s; }
+    .octa-popover-overlay.is-open .pop-item:nth-of-type(8) { transition-delay: 0.17s; }
+    @media (min-width: 640px) {
+      .octa-popover-card { left: max(16px, calc(50% - 200px)); }
+    }
   </style>
 </head>
 <body class="overflow-hidden selection:bg-amber-100 selection:text-stone-900">
@@ -467,82 +511,57 @@
   </div>
 
   <!-- Action Sheet: Tools -->
-  <div id="sheet-tools" class="hidden octa-overlay fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="w-full sm:max-w-sm bg-white border-t sm:border border-stone-200 rounded-t-3xl sm:rounded-3xl p-4 space-y-1.5 shadow-2xl sheet-in safe-bottom">
-      <div class="w-9 h-1 bg-stone-200 rounded-full mx-auto mb-3 sm:hidden"></div>
-      <div class="text-xs font-semibold text-stone-400 px-3 pb-1">Công cụ của OCTA AI</div>
-
-      <button id="sheet-camera" class="w-full flex items-center gap-3.5 px-3 py-3 rounded-2xl hover:bg-stone-100 transition-colors text-left">
-        <span class="w-9 h-9 rounded-xl bg-stone-900 text-white flex items-center justify-center text-base">📷</span>
-        <div>
-          <div class="text-sm font-medium text-stone-900">Chụp ảnh hỏi bài tập</div>
-          <div class="text-xs text-stone-500">Mở camera chụp đề &amp; giải từng bước</div>
-        </div>
+  <div id="sheet-tools" class="hidden octa-popover-overlay fixed inset-0 z-50">
+    <div id="sheet-tools-card" class="octa-popover-card fixed left-3 sm:left-auto sm:ml-4 w-[228px] rounded-[24px] p-1.5 shadow-2xl border border-stone-200/80" style="bottom: calc(max(14px, env(safe-area-inset-bottom)) + 68px);">
+      <button id="sheet-camera" class="pop-item w-full flex items-center gap-3 px-3 py-2.5 rounded-[18px] hover:bg-stone-100/90 active:bg-stone-200/70 text-left">
+        <svg class="w-[18px] h-[18px] text-stone-700 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8a2 2 0 012-2h2l1.5-2h7L17 6h2a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/><circle cx="12" cy="13" r="3.5"/></svg>
+        <span class="text-[14px] font-medium text-stone-900">Máy ảnh</span>
       </button>
 
-      <button id="sheet-photo" class="w-full flex items-center gap-3.5 px-3 py-3 rounded-2xl hover:bg-stone-100 transition-colors text-left">
-        <span class="w-9 h-9 rounded-xl bg-stone-100 text-stone-700 flex items-center justify-center text-base">🖼️</span>
-        <div>
-          <div class="text-sm font-medium text-stone-900">Chọn ảnh từ thư viện</div>
-          <div class="text-xs text-stone-500">Gửi ảnh đề bài có sẵn trong máy</div>
-        </div>
+      <button id="sheet-photo" class="pop-item w-full flex items-center gap-3 px-3 py-2.5 rounded-[18px] hover:bg-stone-100/90 active:bg-stone-200/70 text-left">
+        <svg class="w-[18px] h-[18px] text-stone-700 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 15l-5-5-8 8"/></svg>
+        <span class="text-[14px] font-medium text-stone-900">Ảnh</span>
       </button>
 
-      <button id="sheet-engine" class="w-full flex items-center gap-3.5 px-3 py-3 rounded-2xl hover:bg-stone-100 transition-colors text-left">
-        <span class="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center text-base">⚡</span>
-        <div>
-          <div class="text-sm font-medium text-stone-900">Gắn não AI mã nguồn mở</div>
-          <div class="text-xs text-stone-500">GPT-OSS 120B, Qwen 3.8, DeepSeek (miễn phí)</div>
-        </div>
+      <button id="sheet-attach" class="pop-item w-full flex items-center gap-3 px-3 py-2.5 rounded-[18px] hover:bg-stone-100/90 active:bg-stone-200/70 text-left">
+        <svg class="w-[18px] h-[18px] text-stone-700 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 2H7a2 2 0 00-2 2v16a2 2 0 002 2h10a2 2 0 002-2V7l-5-5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M14 2v5h5"/></svg>
+        <span class="text-[14px] font-medium text-stone-900">Tệp</span>
       </button>
 
-      <button id="sheet-attach" class="w-full flex items-center gap-3.5 px-3 py-3 rounded-2xl hover:bg-stone-100 transition-colors text-left">
-        <span class="w-9 h-9 rounded-xl bg-stone-100 flex items-center justify-center text-base">📄</span>
-        <div>
-          <div class="text-sm font-medium text-stone-900">Nạp tài liệu để AI học</div>
-          <div class="text-xs text-stone-500">Đọc .txt, .md, .csv, .json vào bộ nhớ</div>
-        </div>
+      <div class="my-1 mx-2.5 h-px bg-stone-200/70"></div>
+
+      <button id="sheet-teach" class="pop-item w-full flex items-center gap-3 px-3 py-2.5 rounded-[18px] hover:bg-stone-100/90 active:bg-stone-200/70 text-left">
+        <svg class="w-[18px] h-[18px] text-stone-700 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3a6 6 0 00-3.5 10.9c.6.4 1 1.1 1 1.8V17h5v-1.3c0-.7.4-1.4 1-1.8A6 6 0 0012 3z"/><path stroke-linecap="round" d="M9.5 20h5"/></svg>
+        <span class="text-[14px] font-medium text-stone-900">Dạy AI</span>
       </button>
 
-      <button data-sheet-tool="autoLearn" class="sheet-tool-btn w-full flex items-center justify-between px-3 py-3 rounded-2xl hover:bg-stone-100 transition-colors text-left">
-        <div class="flex items-center gap-3.5">
-          <span class="w-9 h-9 rounded-xl bg-stone-100 flex items-center justify-center text-base">🌐</span>
-          <div>
-            <div class="text-sm font-medium text-stone-900">Tự tra Wikipedia</div>
-            <div class="text-xs text-stone-500">Học kiến thức mở khi chạy cục bộ</div>
-          </div>
-        </div>
-        <span class="sheet-tool-state text-xs font-semibold text-amber-700">Bật</span>
+      <button id="sheet-engine" class="pop-item w-full flex items-center gap-3 px-3 py-2.5 rounded-[18px] hover:bg-stone-100/90 active:bg-stone-200/70 text-left">
+        <svg class="w-[18px] h-[18px] text-amber-700 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+        <span class="text-[14px] font-medium text-stone-900">Não AI</span>
       </button>
 
-      <button id="sheet-teach" class="w-full flex items-center gap-3.5 px-3 py-3 rounded-2xl hover:bg-stone-100 transition-colors text-left">
-        <span class="w-9 h-9 rounded-xl bg-stone-100 flex items-center justify-center text-base">🧠</span>
-        <div>
-          <div class="text-sm font-medium text-stone-900">Dạy kiến thức riêng</div>
-          <div class="text-xs text-stone-500">Lưu vĩnh viễn vào ngữ cảnh của AI</div>
-        </div>
+      <button data-sheet-tool="autoLearn" class="pop-item sheet-tool-btn w-full flex items-center justify-between px-3 py-2.5 rounded-[18px] hover:bg-stone-100/90 active:bg-stone-200/70 text-left">
+        <span class="flex items-center gap-3">
+          <svg class="w-[18px] h-[18px] text-stone-700 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>
+          <span class="text-[14px] font-medium text-stone-900">Wiki</span>
+        </span>
+        <span class="sheet-tool-state text-[11px] font-semibold text-amber-700">Bật</span>
       </button>
 
-      <button data-sheet-tool="image" class="sheet-tool-btn w-full flex items-center justify-between px-3 py-3 rounded-2xl hover:bg-stone-100 transition-colors text-left">
-        <div class="flex items-center gap-3.5">
-          <span class="w-9 h-9 rounded-xl bg-stone-100 flex items-center justify-center text-base">🎨</span>
-          <div>
-            <div class="text-sm font-medium text-stone-900">Tạo ảnh concept</div>
-            <div class="text-xs text-stone-500">Đồ họa tối giản cục bộ</div>
-          </div>
-        </div>
-        <span class="sheet-tool-state text-xs font-medium text-stone-400">Tắt</span>
+      <button data-sheet-tool="image" class="pop-item sheet-tool-btn w-full flex items-center justify-between px-3 py-2.5 rounded-[18px] hover:bg-stone-100/90 active:bg-stone-200/70 text-left">
+        <span class="flex items-center gap-3">
+          <svg class="w-[18px] h-[18px] text-stone-700 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6 7 18.2l1.9-5.8L4 8.8h6.1L12 3z"/></svg>
+          <span class="text-[14px] font-medium text-stone-900">Tạo ảnh</span>
+        </span>
+        <span class="sheet-tool-state text-[11px] font-medium text-stone-400">Tắt</span>
       </button>
 
-      <button data-sheet-tool="code" class="sheet-tool-btn w-full flex items-center justify-between px-3 py-3 rounded-2xl hover:bg-stone-100 transition-colors text-left">
-        <div class="flex items-center gap-3.5">
-          <span class="w-9 h-9 rounded-xl bg-stone-100 flex items-center justify-center text-base">💻</span>
-          <div>
-            <div class="text-sm font-medium text-stone-900">Tạo app mini</div>
-            <div class="text-xs text-stone-500">Viết code &amp; chạy thử ngay</div>
-          </div>
-        </div>
-        <span class="sheet-tool-state text-xs font-medium text-stone-400">Tắt</span>
+      <button data-sheet-tool="code" class="pop-item sheet-tool-btn w-full flex items-center justify-between px-3 py-2.5 rounded-[18px] hover:bg-stone-100/90 active:bg-stone-200/70 text-left">
+        <span class="flex items-center gap-3">
+          <svg class="w-[18px] h-[18px] text-stone-700 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg>
+          <span class="text-[14px] font-medium text-stone-900">App mini</span>
+        </span>
+        <span class="sheet-tool-state text-[11px] font-medium text-stone-400">Tắt</span>
       </button>
     </div>
   </div>
@@ -1481,7 +1500,18 @@ Lưu ý nhỏ: hiện mình đang ở chế độ **Cục bộ** (chưa gắn Ke
         toast(prov !== 'local' && state.engine.apiKey ? `Đã kích hoạt ${shortModelName(state.engine.model)}!` : 'Đã chuyển về chế độ cục bộ');
       });
 
-      document.getElementById('btn-open-tools').addEventListener('click', () => { syncToolSheet(); openModal('sheet-tools'); });
+      document.getElementById('btn-open-tools').addEventListener('click', (e) => {
+        const sheet = document.getElementById('sheet-tools');
+        if (!sheet.classList.contains('hidden')) { closeModal('sheet-tools'); return; }
+        const btnRect = e.currentTarget.getBoundingClientRect();
+        const card = document.getElementById('sheet-tools-card');
+        if (card) {
+          card.style.left = Math.max(12, btnRect.left - 4) + 'px';
+          card.style.bottom = (window.innerHeight - btnRect.top + 12) + 'px';
+        }
+        syncToolSheet();
+        openModal('sheet-tools');
+      });
       document.getElementById('sheet-engine').addEventListener('click', () => { closeModal('sheet-tools'); openEngineModal(); });
       document.getElementById('sheet-camera').addEventListener('click', () => { closeModal('sheet-tools'); document.getElementById('camera-input').click(); });
       document.getElementById('sheet-photo').addEventListener('click', () => { closeModal('sheet-tools'); document.getElementById('photo-input').click(); });
