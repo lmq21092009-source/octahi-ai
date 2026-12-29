@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="OCTAHI AI" />
-  <title>OCTAHI AI — AI Độc Lập Tự Học</title>
+  <title>OCTAHI AI</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -42,11 +42,8 @@
     .thin-scroll::-webkit-scrollbar-thumb { background: #D6D3D1; border-radius: 9999px; }
 
     .logo-mark {
-      background: linear-gradient(145deg, #292524 0%, #1C1917 100%);
-      box-shadow: 0 8px 24px rgba(28, 25, 23, 0.14);
-    }
-    .logo-ring {
-      border: 1.5px solid rgba(217, 119, 6, 0.6);
+      background: #1C1917;
+      box-shadow: 0 6px 20px rgba(28, 25, 23, 0.14);
     }
     .composer-card {
       background: #FFFFFF;
@@ -89,16 +86,19 @@
     <!-- Mobile Sidebar Backdrop -->
     <div id="sidebar-backdrop" class="hidden fixed inset-0 bg-stone-900/35 backdrop-blur-[2px] z-30 lg:hidden"></div>
 
-    <!-- Minimal Sidebar -->
-    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-[276px] bg-[#F5F3EE] border-r border-stone-200/90 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-250 ease-out shrink-0">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-[278px] bg-[#F5F3EE] border-r border-stone-200/90 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-250 ease-out shrink-0">
       <div class="px-4 py-4 flex items-center justify-between" style="padding-top: max(16px, env(safe-area-inset-top));">
         <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-full logo-mark flex items-center justify-center shrink-0">
-            <span class="w-3.5 h-3.5 rounded-full logo-ring block"></span>
+          <div class="w-8 h-8 rounded-xl logo-mark flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 19 6 22 12 19 18 12 22 5 18 2 12 5 6 12 2"/>
+              <circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/>
+            </svg>
           </div>
           <div>
             <div class="text-sm font-bold tracking-tight text-stone-900 leading-tight">OCTAHI AI</div>
-            <div class="text-[11px] text-amber-700 font-medium">100% Độc lập · Tự học</div>
+            <div id="side-engine-sub" class="text-[11px] text-amber-700 font-medium">Mã nguồn mở · Tự học</div>
           </div>
         </div>
         <button id="btn-close-sidebar" class="lg:hidden w-8 h-8 rounded-full flex items-center justify-center text-stone-500 hover:text-stone-900 hover:bg-stone-200/70" aria-label="Đóng menu">
@@ -116,7 +116,7 @@
           <div id="side-xp-bar" class="h-full bg-stone-900 rounded-full transition-all duration-500" style="width: 10%"></div>
         </div>
         <div class="flex items-center justify-between mt-2 text-[11px] text-stone-500">
-          <span>Đã học: <strong class="text-stone-800" id="side-brain-count">0</strong> mục</span>
+          <span>Bộ nhớ: <strong class="text-stone-800" id="side-brain-count">0</strong> mục</span>
           <span>Đánh giá: <strong class="text-stone-800" id="side-good-count">0</strong> tốt</span>
         </div>
       </div>
@@ -134,6 +134,10 @@
       </div>
 
       <div class="p-3 border-t border-stone-200/90 space-y-0.5 safe-bottom">
+        <button id="btn-open-engine" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-[13px] font-medium text-stone-800 hover:bg-stone-200/60 transition-colors">
+          <span>Cài đặt não AI (Llama/Qwen)</span>
+          <span id="conn-dot" class="w-2 h-2 rounded-full bg-stone-400"></span>
+        </button>
         <button id="btn-open-brain" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-[13px] font-medium text-stone-800 hover:bg-stone-200/60 transition-colors">
           <span>Bộ não &amp; Dạy AI</span>
           <span id="sidebar-mem-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white border border-stone-200 text-stone-600">0</span>
@@ -146,19 +150,19 @@
 
     <!-- Main Surface -->
     <div class="flex-1 flex flex-col min-w-0 h-full bg-[#FAF9F6]">
-      <!-- Header -->
+      <!-- Clean Header -->
       <header class="h-14 header-glass border-b border-stone-200/70 px-3 sm:px-5 flex items-center justify-between gap-2 shrink-0 z-20">
         <button id="btn-open-sidebar" class="lg:hidden w-9 h-9 rounded-full flex items-center justify-center text-stone-700 hover:bg-stone-200/60 transition-colors shrink-0" aria-label="Mở menu">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h12M4 17h16"/></svg>
         </button>
 
-        <button id="btn-header-brain" class="flex items-center gap-2 px-3 py-1.5 rounded-full hover:bg-stone-200/50 transition-colors min-w-0">
+        <button id="btn-header-engine" class="flex items-center gap-2 px-3 py-1.5 rounded-full hover:bg-stone-200/50 transition-colors min-w-0">
           <span class="text-[15px] font-semibold tracking-tight text-stone-900">OCTAHI AI</span>
-          <span id="header-badge" class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 shrink-0">Cấp 1</span>
+          <span id="header-badge" class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-stone-200/80 text-stone-600 shrink-0">Cục bộ</span>
         </button>
 
         <div class="flex items-center gap-1 shrink-0">
-          <button id="btn-voice-auto" title="Tự động đọc trả lời" class="w-9 h-9 rounded-full flex items-center justify-center text-stone-500 hover:text-stone-900 hover:bg-stone-200/60 transition-colors" aria-label="Bật hoặc tắt đọc tự động">
+          <button id="btn-voice-auto" title="Tự động đọc trả lời" class="w-9 h-9 rounded-full flex items-center justify-center text-stone-500 hover:text-stone-900 hover:bg-stone-200/60 transition-colors" aria-label="Đọc tự động">
             <svg id="voice-auto-icon" class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/>
               <path stroke-linecap="round" stroke-linejoin="round" d="M23 9l-6 6M17 9l6 6"/>
@@ -175,14 +179,14 @@
         <div id="chat-container" class="max-w-[680px] mx-auto space-y-6"></div>
       </main>
 
-      <!-- Composer -->
+      <!-- Clean Bottom Composer (single-line safe!) -->
       <footer class="px-3 sm:px-5 pt-2 safe-bottom shrink-0 bg-gradient-to-t from-[#FAF9F6] via-[#FAF9F6] to-transparent">
         <div class="max-w-[680px] mx-auto space-y-2">
           <div id="active-chips-row" class="hidden flex items-center gap-1.5 flex-wrap px-1"></div>
 
           <form id="chat-form" class="composer-card rounded-[28px] px-2 py-1.5 flex items-center gap-1.5 transition-all">
-            <input id="file-input" type="file" accept="image/*,.txt,.md,.csv,.json,.js,.py,.html,.css" class="hidden" />
-            <button type="button" id="btn-open-tools" title="Thêm công cụ hoặc tài liệu" class="w-9 h-9 rounded-full bg-stone-100 hover:bg-stone-200 flex items-center justify-center text-stone-700 transition-colors shrink-0" aria-label="Mở công cụ">
+            <input id="file-input" type="file" accept=".txt,.md,.csv,.json,.js,.py,.html,.css" class="hidden" />
+            <button type="button" id="btn-open-tools" title="Công cụ & Tài liệu" class="w-9 h-9 rounded-full bg-stone-100 hover:bg-stone-200 flex items-center justify-center text-stone-700 transition-colors shrink-0" aria-label="Mở công cụ">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/></svg>
             </button>
 
@@ -210,11 +214,19 @@
       <div class="w-9 h-1 bg-stone-200 rounded-full mx-auto mb-3 sm:hidden"></div>
       <div class="text-xs font-semibold text-stone-400 px-3 pb-1">Công cụ của OCTAHI AI</div>
 
+      <button id="sheet-engine" class="w-full flex items-center gap-3.5 px-3 py-3 rounded-2xl hover:bg-stone-100 transition-colors text-left">
+        <span class="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center text-base">⚡</span>
+        <div>
+          <div class="text-sm font-medium text-stone-900">Gắn não AI mã nguồn mở</div>
+          <div class="text-xs text-stone-500">Llama 3.3, Qwen, DeepSeek (miễn phí)</div>
+        </div>
+      </button>
+
       <button id="sheet-attach" class="w-full flex items-center gap-3.5 px-3 py-3 rounded-2xl hover:bg-stone-100 transition-colors text-left">
         <span class="w-9 h-9 rounded-xl bg-stone-100 flex items-center justify-center text-base">📄</span>
         <div>
           <div class="text-sm font-medium text-stone-900">Nạp tài liệu để AI học</div>
-          <div class="text-xs text-stone-500">Đọc .txt, .md, .csv, .json vào bộ não</div>
+          <div class="text-xs text-stone-500">Đọc .txt, .md, .csv, .json vào bộ nhớ</div>
         </div>
       </button>
 
@@ -222,8 +234,8 @@
         <div class="flex items-center gap-3.5">
           <span class="w-9 h-9 rounded-xl bg-stone-100 flex items-center justify-center text-base">🌐</span>
           <div>
-            <div class="text-sm font-medium text-stone-900">Tự tra Wikipedia &amp; Ghi nhớ</div>
-            <div class="text-xs text-stone-500">Tự học kiến thức mới khi chưa biết</div>
+            <div class="text-sm font-medium text-stone-900">Tự tra Wikipedia</div>
+            <div class="text-xs text-stone-500">Học kiến thức mở khi chạy cục bộ</div>
           </div>
         </div>
         <span class="sheet-tool-state text-xs font-semibold text-amber-700">Bật</span>
@@ -232,8 +244,8 @@
       <button id="sheet-teach" class="w-full flex items-center gap-3.5 px-3 py-3 rounded-2xl hover:bg-stone-100 transition-colors text-left">
         <span class="w-9 h-9 rounded-xl bg-stone-100 flex items-center justify-center text-base">🧠</span>
         <div>
-          <div class="text-sm font-medium text-stone-900">Dạy kiến thức trực tiếp</div>
-          <div class="text-xs text-stone-500">Mở Bộ não &amp; thêm câu hỏi/đáp án</div>
+          <div class="text-sm font-medium text-stone-900">Dạy kiến thức riêng</div>
+          <div class="text-xs text-stone-500">Lưu vĩnh viễn vào ngữ cảnh của AI</div>
         </div>
       </button>
 
@@ -242,7 +254,7 @@
           <span class="w-9 h-9 rounded-xl bg-stone-100 flex items-center justify-center text-base">🎨</span>
           <div>
             <div class="text-sm font-medium text-stone-900">Tạo ảnh concept</div>
-            <div class="text-xs text-stone-500">Sinh đồ họa tối giản ngay trên máy</div>
+            <div class="text-xs text-stone-500">Đồ họa tối giản cục bộ</div>
           </div>
         </div>
         <span class="sheet-tool-state text-xs font-medium text-stone-400">Tắt</span>
@@ -253,11 +265,60 @@
           <span class="w-9 h-9 rounded-xl bg-stone-100 flex items-center justify-center text-base">💻</span>
           <div>
             <div class="text-sm font-medium text-stone-900">Tạo app mini</div>
-            <div class="text-xs text-stone-500">Viết code &amp; chạy thử trực tiếp</div>
+            <div class="text-xs text-stone-500">Viết code &amp; chạy thử ngay</div>
           </div>
         </div>
         <span class="sheet-tool-state text-xs font-medium text-stone-400">Tắt</span>
       </button>
+    </div>
+  </div>
+
+  <!-- MODAL: Open-Source LLM Engine Setup (Groq / OpenRouter) -->
+  <div id="modal-engine" class="hidden fixed inset-0 z-50 bg-stone-900/40 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white border-t sm:border border-stone-200 rounded-t-3xl sm:rounded-3xl max-w-lg w-full max-h-[88dvh] flex flex-col shadow-2xl sheet-in safe-bottom">
+      <div class="px-5 py-4 border-b border-stone-100 flex items-center justify-between">
+        <div>
+          <h2 class="text-base font-semibold text-stone-900">Cài đặt não AI mã nguồn mở</h2>
+          <p class="text-xs text-stone-500 mt-0.5">Dùng Llama / Qwen / DeepSeek — không dùng ChatGPT, Claude hay Gemini.</p>
+        </div>
+        <button data-close="modal-engine" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 flex items-center justify-center">✕</button>
+      </div>
+
+      <div class="p-5 space-y-4 overflow-y-auto thin-scroll flex-1">
+        <div>
+          <label class="block text-xs font-medium text-stone-500 mb-1.5">Nguồn mô hình mở</label>
+          <select id="eng-provider" class="w-full text-sm bg-stone-50 border border-stone-200 rounded-xl px-3.5 py-2.5 text-stone-900 focus:outline-none focus:border-stone-400">
+            <option value="local">Cục bộ (không cần key — chỉ Wikipedia &amp; bộ nhớ)</option>
+            <option value="groq">Groq (Miễn phí, siêu nhanh — khuyên dùng)</option>
+            <option value="openrouter">OpenRouter (Nhiều mô hình mở miễn phí)</option>
+          </select>
+        </div>
+
+        <div id="eng-remote-fields" class="space-y-3.5 hidden">
+          <div>
+            <label for="eng-model" class="block text-xs font-medium text-stone-500 mb-1.5">Chọn mô hình</label>
+            <select id="eng-model" class="w-full text-sm bg-stone-50 border border-stone-200 rounded-xl px-3.5 py-2.5 text-stone-900 focus:outline-none focus:border-stone-400"></select>
+          </div>
+
+          <div>
+            <label for="eng-key" class="block text-xs font-medium text-stone-500 mb-1.5">API Key cá nhân (chỉ lưu trên máy bạn)</label>
+            <input id="eng-key" type="password" placeholder="Dán mã gsk_... hoặc sk-or-..." class="w-full text-sm bg-stone-50 border border-stone-200 rounded-xl px-3.5 py-2.5 text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-stone-400" />
+            <div id="eng-guide" class="mt-2 p-3 rounded-xl bg-amber-50 border border-amber-200/70 text-[11px] text-stone-700 leading-relaxed"></div>
+          </div>
+
+          <div>
+            <label for="eng-sys" class="block text-xs font-medium text-stone-500 mb-1.5">Chỉ dẫn tính cách OCTAHI AI</label>
+            <textarea id="eng-sys" rows="3" class="w-full text-xs bg-stone-50 border border-stone-200 rounded-xl px-3.5 py-2.5 text-stone-900 focus:outline-none focus:border-stone-400 resize-none">Bạn là OCTAHI AI, trợ lý AI thông minh, suy luận sâu, trả lời rõ ràng, tự nhiên và súc tích bằng tiếng Việt. Hãy ưu tiên sử dụng các kiến thức trong Bộ nhớ riêng của người dùng nếu liên quan.</textarea>
+          </div>
+
+          <p class="text-[11px] text-stone-500">🔒 An toàn: Mã Key chỉ lưu trong bộ nhớ riêng trên iPhone này, <strong>không nằm trong code GitHub</strong>.</p>
+        </div>
+      </div>
+
+      <div class="px-5 py-3.5 border-t border-stone-100 flex justify-end gap-2">
+        <button data-close="modal-engine" class="px-4 py-2 rounded-full bg-stone-100 hover:bg-stone-200 text-xs font-medium text-stone-700">Hủy</button>
+        <button id="btn-save-engine" class="px-5 py-2 rounded-full bg-stone-900 text-white hover:bg-stone-800 text-xs font-medium">Lưu &amp; Kích hoạt</button>
+      </div>
     </div>
   </div>
 
@@ -266,36 +327,32 @@
     <div class="bg-white border-t sm:border border-stone-200 rounded-t-3xl sm:rounded-3xl max-w-lg w-full max-h-[86dvh] flex flex-col shadow-2xl sheet-in safe-bottom">
       <div class="px-5 py-4 border-b border-stone-100 flex items-center justify-between">
         <div>
-          <h2 class="text-base font-semibold text-stone-900">Bộ não tự học của OCTAHI</h2>
-          <p class="text-xs text-stone-500 mt-0.5" id="modal-brain-subtitle">Càng dạy và hỏi nhiều, AI càng thông minh hơn.</p>
+          <h2 class="text-base font-semibold text-stone-900">Bộ não &amp; Dạy OCTAHI AI</h2>
+          <p class="text-xs text-stone-500 mt-0.5" id="modal-brain-subtitle">Tất cả kiến thức ở đây sẽ được nạp thẳng cho mô hình LLM.</p>
         </div>
         <button data-close="modal-brain" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 flex items-center justify-center">✕</button>
       </div>
 
       <div class="p-4 space-y-3 overflow-y-auto thin-scroll flex-1">
-        <!-- Teach Form -->
         <form id="teach-form" class="space-y-2 bg-stone-50 border border-stone-200/80 rounded-2xl p-3.5">
-          <div class="text-xs font-semibold text-stone-700">Dạy thêm kiến thức mới</div>
-          <input id="teach-q" type="text" placeholder="Câu hỏi hoặc từ khóa (VD: ai là người tạo ra bạn)" class="w-full text-sm bg-white border border-stone-200 rounded-xl px-3 py-2 text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-stone-400" />
-          <textarea id="teach-a" rows="2" placeholder="Câu trả lời OCTAHI nên nhớ..." class="w-full text-sm bg-white border border-stone-200 rounded-xl px-3 py-2 text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-stone-400 resize-none"></textarea>
-          <button type="submit" class="w-full py-2.5 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-medium transition-colors">+ Nạp vào bộ não (+15 XP)</button>
+          <div class="text-xs font-semibold text-stone-700">Dạy kiến thức hoặc quy tắc mới</div>
+          <input id="teach-q" type="text" placeholder="Chủ đề / câu hỏi (VD: Phong cách trả lời)" class="w-full text-sm bg-white border border-stone-200 rounded-xl px-3 py-2 text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-stone-400" />
+          <textarea id="teach-a" rows="2" placeholder="Nội dung AI cần nhớ..." class="w-full text-sm bg-white border border-stone-200 rounded-xl px-3 py-2 text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-stone-400 resize-none"></textarea>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-medium">+ Nạp vào bộ não (+15 XP)</button>
         </form>
 
-        <!-- Search Brain -->
         <input id="brain-search" type="text" placeholder="Tìm trong kiến thức đã học..." class="w-full text-xs bg-stone-50 border border-stone-200 rounded-xl px-3.5 py-2 text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-stone-400" />
-
-        <!-- Knowledge List -->
         <div id="brain-list" class="space-y-2"></div>
       </div>
 
       <div class="px-5 py-3 border-t border-stone-100 flex justify-between items-center">
-        <button id="btn-reset-brain" class="text-xs text-rose-600 hover:text-rose-700 font-medium">Xóa kiến thức đã học</button>
+        <button id="btn-reset-brain" class="text-xs text-rose-600 hover:text-rose-700 font-medium">Xóa kiến thức</button>
         <button data-close="modal-brain" class="px-4 py-1.5 rounded-full bg-stone-100 hover:bg-stone-200 text-xs font-medium text-stone-800">Xong</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL: Teach Correction (when user taps 👎) -->
+  <!-- MODAL: Teach Correction -->
   <div id="modal-correct" class="hidden fixed inset-0 z-50 bg-stone-900/40 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white border-t sm:border border-stone-200 rounded-t-3xl sm:rounded-3xl max-w-md w-full p-5 space-y-3 shadow-2xl sheet-in safe-bottom">
       <div class="flex items-center justify-between">
@@ -311,17 +368,15 @@
     </div>
   </div>
 
-  <!-- MODAL: Backup / Restore Brain -->
+  <!-- MODAL: Backup / Restore -->
   <div id="modal-backup" class="hidden fixed inset-0 z-50 bg-stone-900/35 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white border-t sm:border border-stone-200 rounded-t-3xl sm:rounded-3xl max-w-md w-full p-5 space-y-3 shadow-2xl sheet-in safe-bottom">
       <div class="flex items-center justify-between">
-        <h2 class="text-base font-semibold text-stone-900">Sao lưu &amp; Khôi phục bộ não</h2>
+        <h2 class="text-base font-semibold text-stone-900">Sao lưu &amp; Khôi phục não</h2>
         <button data-close="modal-backup" class="w-8 h-8 rounded-full bg-stone-100 text-stone-600 flex items-center justify-center">✕</button>
       </div>
-      <p class="text-xs text-stone-500 leading-relaxed">Toàn bộ kiến thức OCTAHI đã học lưu trên thiết bị này. Bạn có thể sao chép mã JSON để cất giữ hoặc dán vào máy khác để chuyển bộ não sang.</p>
-      <div class="flex gap-2">
-        <button id="btn-copy-brain" class="flex-1 py-2.5 rounded-xl bg-stone-900 text-white text-xs font-medium hover:bg-stone-800">Sao chép bộ não</button>
-      </div>
+      <p class="text-xs text-stone-500 leading-relaxed">Sao chép mã JSON để lưu trữ toàn bộ kiến thức bạn đã dạy và chuyển sang máy khác khi cần.</p>
+      <button id="btn-copy-brain" class="w-full py-2.5 rounded-xl bg-stone-900 text-white text-xs font-medium hover:bg-stone-800">Sao chép bộ não JSON</button>
       <textarea id="import-json-input" rows="4" placeholder="Dán mã JSON bộ não vào đây để khôi phục..." class="w-full text-xs font-mono bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-stone-800 focus:outline-none focus:border-stone-400 resize-none"></textarea>
       <button id="btn-import-brain" class="w-full py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-900 text-xs font-semibold">Khôi phục từ JSON</button>
     </div>
@@ -332,7 +387,7 @@
     <div class="bg-white border border-stone-200 rounded-3xl max-w-xs w-full p-5 space-y-4 shadow-2xl sheet-in">
       <div>
         <h3 class="text-base font-semibold text-stone-900">Xóa toàn bộ kiến thức?</h3>
-        <p class="text-xs text-stone-500 mt-1">Tất cả mục bạn đã dạy và tự học từ Wikipedia sẽ bị xóa. Kiến thức gốc vẫn giữ nguyên.</p>
+        <p class="text-xs text-stone-500 mt-1">Tất cả mục đã dạy và tài liệu đã nạp sẽ bị xóa khỏi thiết bị này.</p>
       </div>
       <div class="flex justify-end gap-2">
         <button data-close="modal-confirm" class="px-4 py-2 rounded-full bg-stone-100 text-xs font-medium text-stone-700">Hủy</button>
@@ -357,22 +412,38 @@
 
   <script>
     (function () {
-      const STORAGE_KEY_CONVS = 'octahi_indep_convs_v1';
+      const STORAGE_KEY_CONVS = 'octahi_open_convs_v1';
       const STORAGE_KEY_BRAIN = 'octahi_indep_brain_v1';
       const STORAGE_KEY_STATS = 'octahi_indep_stats_v1';
+      const STORAGE_KEY_ENGINE = 'octahi_open_engine_v1';
 
-      // Built-in core Vietnamese knowledge (100% independent)
+      const PROVIDER_MODELS = {
+        groq: [
+          { id: 'llama-3.3-70b-versatile', label: 'Llama 3.3 70B (Thông minh nhất)' },
+          { id: 'qwen/qwen3-32b', label: 'Qwen 3 32B (Tiếng Việt rất tốt)' },
+          { id: 'llama-3.1-8b-instant', label: 'Llama 3.1 8B (Siêu nhanh)' }
+        ],
+        openrouter: [
+          { id: 'meta-llama/llama-3.3-70b-instruct:free', label: 'Llama 3.3 70B (Miễn phí)' },
+          { id: 'qwen/qwen3-235b-a22b:free', label: 'Qwen 3 235B (Cực mạnh, miễn phí)' },
+          { id: 'deepseek/deepseek-r1-0528:free', label: 'DeepSeek R1 (Suy luận sâu, miễn phí)' }
+        ]
+      };
+
+      const PROVIDER_ENDPOINTS = {
+        groq: 'https://api.groq.com/openai/v1/chat/completions',
+        openrouter: 'https://openrouter.ai/api/v1/chat/completions'
+      };
+
+      const PROVIDER_GUIDES = {
+        groq: '<strong>Cách lấy Key miễn phí (30 giây):</strong><br/>1. Mở <code>console.groq.com</code> → đăng nhập Google.<br/>2. Chọn <strong>API Keys</strong> → <strong>Create API Key</strong>.<br/>3. Copy mã bắt đầu bằng <code>gsk_...</code> rồi dán vào ô trên.',
+        openrouter: '<strong>Cách lấy Key miễn phí (30 giây):</strong><br/>1. Mở <code>openrouter.ai</code> → đăng nhập Google.<br/>2. Vào <strong>Keys</strong> → <strong>Create Key</strong>.<br/>3. Copy mã bắt đầu bằng <code>sk-or-...</code> rồi dán vào ô trên.'
+      };
+
       const CORE_KB = [
-        { q: 'xin chao chao hello hi alo ban oi', a: 'Chào bạn! Mình là **OCTAHI AI** — hoạt động **độc lập 100%**, không phụ thuộc Gemini hay ChatGPT.\nMỗi khi bạn hỏi điều mới, mình có thể tự tra cứu kiến thức mở (Wikipedia), học từ tài liệu bạn nạp hoặc ghi nhớ trực tiếp từ bạn — càng dùng lâu càng thông minh hơn!' },
-        { q: 'ban la ai ten ban la gi ban hoat dong the nao', a: 'Mình là **OCTAHI AI**, bộ não tự học độc lập chạy ngay trên thiết bị của bạn:\n- **Không dùng API Gemini hay ChatGPT**\n- Tự tách từ tiếng Việt, tính điểm tương đồng & học từ đánh giá **👍 / 👎**\n- Tự tra **Wikipedia tiếng Việt** khi gặp khái niệm mới rồi **ghi nhớ vĩnh viễn** vào bộ não\n- Nạp được tài liệu `.txt`, `.md`, `.csv`, `.json` để trả lời dựa trên dữ liệu riêng của bạn.' },
-        { q: 'cach day ban huong dan day ai hoc kien thuc moi', a: 'Có **4 cách** giúp OCTAHI AI càng ngày càng khôn:\n- Gõ thẳng trong chat: `Dạy: câu hỏi => câu trả lời`\n- Bấm **+** → **Dạy kiến thức trực tiếp** để nạp từng mục\n- Bấm **+** → **Nạp tài liệu để AI học** (tự cắt đoạn & lập chỉ mục)\n- Bấm **👍** khi trả lời đúng, hoặc **👎** để sửa lại câu trả lời cho AI nhớ mãi!' },
-        { q: 'cam on thank you thanks tuyet voi gioi qua', a: 'Cảm ơn bạn! Đừng quên bấm **👍** dưới câu trả lời hay để mình ghi nhận và cộng thêm điểm kinh nghiệm (XP) cho bộ não nhé.' },
-        { q: 'tam biet bye hen gap lai ngu ngon', a: 'Tạm biệt bạn! Mọi kiến thức mình học được hôm nay đều đã lưu an toàn trên thiết bị.' },
-        { q: 'ke chuyen cuoi hai huoc dua di', a: 'Tại sao lập trình viên luôn mang theo ô khi trời nắng? Vì họ sợ… **cloud** (đám mây)! ☁️' },
-        { q: 'toi buon chan qua met moi stress ap luc', a: 'Nghỉ ngơi một chút nhé. Uống ngụm nước, hít thở sâu vài nhịp rồi làm việc nhẹ hơn. Nếu muốn mình kể chuyện vui hoặc lên kế hoạch cho gọn đầu thì cứ nhắn mình.' },
-        { q: 'cach hoc hieu qua bi quyet hoc tap trung pomodoro', a: 'Thử cách này nhé:\n- **Pomodoro:** Học/làm tập trung 25 phút, nghỉ 5 phút.\n- **Active Recall:** Tự đặt câu hỏi kiểm tra lại thay vì chỉ đọc.\n- **Cắt xao nhãng:** Để điện thoại úp xuống hoặc bật Không làm phiền.' },
-        { q: 'ai la gi tri tue nhan tao machine learning', a: '**Trí tuệ nhân tạo (AI)** là phần mềm có khả năng học mẫu từ dữ liệu để hiểu câu hỏi, suy luận và đưa ra kết quả. Với **OCTAHI AI**, mình bắt đầu từ bộ tri thức nền + bộ nhớ tự học + tra cứu bách khoa mở, và mở rộng dần theo thời gian bạn sử dụng.' },
-        { q: 'viet nam thu do dan so', a: 'Thủ đô của **Việt Nam** là **Hà Nội**, còn thành phố đông dân và trung tâm kinh tế lớn nhất là **TP. Hồ Chí Minh**.' }
+        { q: 'xin chao chao hello hi alo', a: 'Chào bạn! Mình là **OCTAHI AI**. Bạn có thể dùng cục bộ ngay, hoặc bấm **Cài đặt não AI** để gắn **Llama 3.3 / Qwen / DeepSeek** miễn phí giúp mình thông minh vượt trội!' },
+        { q: 'ban la ai ten ban la gi', a: 'Mình là **OCTAHI AI** — trợ lý AI thương hiệu riêng, kết nối mô hình mã nguồn mở (**Llama, Qwen, DeepSeek**) kết hợp bộ nhớ tự học cá nhân. Không phụ thuộc ChatGPT, Claude hay Gemini.' },
+        { q: 'cach lam ai thong minh khon hon', a: 'Mở menu góc trái → **Cài đặt não AI (Llama/Qwen)** → chọn **Groq** (miễn phí, siêu nhanh) và dán mã `gsk_...` lấy từ `console.groq.com`. Sau đó mọi câu hỏi sẽ được xử lý bằng **Llama 3.3 70B** kèm toàn bộ **Bộ não riêng** bạn đã dạy!' }
       ];
 
       const LEVEL_NAMES = [
@@ -387,8 +458,14 @@
       let state = {
         convs: [],
         activeConvId: null,
-        brain: [], // { id, q, a, source, score, createdAt }
+        brain: [],
         stats: { xp: 0, goodFeedback: 0, asks: 0 },
+        engine: {
+          provider: 'local',
+          model: 'llama-3.3-70b-versatile',
+          apiKey: '',
+          systemPrompt: 'Bạn là OCTAHI AI, trợ lý AI thông minh, suy luận sâu, trả lời rõ ràng, tự nhiên và súc tích bằng tiếng Việt. Hãy ưu tiên sử dụng các kiến thức trong Bộ nhớ riêng của người dùng nếu liên quan.'
+        },
         activeTools: { autoLearn: true, image: false, code: false },
         voiceAutoRead: false,
         pendingFile: null,
@@ -398,17 +475,12 @@
         correctTargetQuestion: ''
       };
 
-      function loadJSON(key, fb) {
-        try { const r = localStorage.getItem(key); return r ? JSON.parse(r) : fb; } catch (e) { return fb; }
-      }
-      function saveJSON(key, val) {
-        try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
-      }
+      function loadJSON(key, fb) { try { const r = localStorage.getItem(key); return r ? JSON.parse(r) : fb; } catch (e) { return fb; } }
+      function saveJSON(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
 
       function toast(msg) {
         const el = document.getElementById('toast');
-        el.textContent = msg;
-        el.classList.remove('hidden');
+        el.textContent = msg; el.classList.remove('hidden');
         clearTimeout(toast._t);
         toast._t = setTimeout(() => el.classList.add('hidden'), 2600);
       }
@@ -416,59 +488,68 @@
       function escapeHtml(str) {
         return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
       }
-
-      function stripDiacritics(str) {
-        return str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D');
-      }
-
-      function normalize(str) {
-        return stripDiacritics(String(str || '').toLowerCase()).replace(/[^\w\s]/g, ' ').replace(/\s+/g, ' ').trim();
-      }
+      function stripDiacritics(str) { return str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D'); }
+      function normalize(str) { return stripDiacritics(String(str || '').toLowerCase()).replace(/[^\w\s]/g, ' ').replace(/\s+/g, ' ').trim(); }
 
       function tokenize(str) {
-        const stop = new Set(['la', 'cua', 'cho', 'voi', 'trong', 'nhung', 'cac', 'mot', 'nhu', 'the', 'nao', 'gi', 'sao', 'co', 'khong', 'duoc', 'o', 'dau', 'ai', 'va', 'hay', 'thi', 'ma', 'nhe', 'nha', 'di', 'em', 'anh', 'minh', 'toi', 'ban', 've', 'tu', 'den', 'roi', 'dang', 'se']);
+        const stop = new Set(['la','cua','cho','voi','trong','nhung','cac','mot','nhu','the','nao','gi','sao','co','khong','duoc','o','dau','ai','va','hay','thi','ma','nhe','nha','di','minh','toi','ban','ve','tu','den']);
         const raw = normalize(str).split(' ').filter(Boolean);
-        const filtered = raw.filter(t => !stop.has(t));
-        return filtered.length ? filtered : raw;
+        const f = raw.filter(t => !stop.has(t));
+        return f.length ? f : raw;
       }
 
-      function similarity(inputStr, targetStr) {
-        const nA = normalize(inputStr);
-        const nB = normalize(targetStr);
+      function similarity(aStr, bStr) {
+        const nA = normalize(aStr), nB = normalize(bStr);
         if (!nA || !nB) return 0;
         if (nA === nB) return 1;
-        const tA = new Set(tokenize(inputStr));
-        const tB = new Set(tokenize(targetStr));
-        let inter = 0;
-        tA.forEach(t => { if (tB.has(t)) inter++; });
-        const union = tA.size + tB.size - inter;
-        let score = union ? inter / union : 0;
-        if (nB.includes(nA) && nA.length >= 4) score = Math.max(score, 0.72);
-        else if (nA.includes(nB) && nB.length >= 4) score = Math.max(score, 0.68);
-        return Math.min(1, score);
+        const tA = new Set(tokenize(aStr)), tB = new Set(tokenize(bStr));
+        let inter = 0; tA.forEach(t => { if (tB.has(t)) inter++; });
+        const u = tA.size + tB.size - inter;
+        let s = u ? inter / u : 0;
+        if (nB.includes(nA) && nA.length >= 4) s = Math.max(s, 0.72);
+        else if (nA.includes(nB) && nB.length >= 4) s = Math.max(s, 0.68);
+        return Math.min(1, s);
       }
 
-      function addXp(amount) {
-        state.stats.xp += amount;
-        saveJSON(STORAGE_KEY_STATS, state.stats);
-        renderBrainStats();
-      }
+      function addXp(n) { state.stats.xp += n; saveJSON(STORAGE_KEY_STATS, state.stats); renderBrainStats(); }
 
       function getLevelInfo() {
-        let lvl = 1;
-        let cur = LEVEL_NAMES[0];
-        let next = LEVEL_NAMES[1];
+        let lvl = 1, cur = LEVEL_NAMES[0], next = LEVEL_NAMES[1];
         for (let i = 0; i < LEVEL_NAMES.length; i++) {
-          if (state.stats.xp >= LEVEL_NAMES[i].minXp) {
-            lvl = i + 1;
-            cur = LEVEL_NAMES[i];
-            next = LEVEL_NAMES[i + 1] || null;
-          }
+          if (state.stats.xp >= LEVEL_NAMES[i].minXp) { lvl = i + 1; cur = LEVEL_NAMES[i]; next = LEVEL_NAMES[i + 1] || null; }
         }
-        const pct = next
-          ? Math.max(6, Math.min(100, Math.round(((state.stats.xp - cur.minXp) / (next.minXp - cur.minXp)) * 100)))
-          : 100;
+        const pct = next ? Math.max(6, Math.min(100, Math.round(((state.stats.xp - cur.minXp) / (next.minXp - cur.minXp)) * 100))) : 100;
         return { lvl, name: cur.name, pct };
+      }
+
+      function shortModelName(id) {
+        if (!id) return 'LLM';
+        if (id.includes('llama-3.3-70b')) return 'Llama 70B';
+        if (id.includes('llama-3.1-8b')) return 'Llama 8B';
+        if (id.includes('qwen3-235b')) return 'Qwen 235B';
+        if (id.includes('qwen3-32b')) return 'Qwen 32B';
+        if (id.includes('deepseek-r1')) return 'DeepSeek R1';
+        return id.split('/').pop().slice(0, 14);
+      }
+
+      function renderEngineBadge() {
+        const dot = document.getElementById('conn-dot');
+        const badge = document.getElementById('header-badge');
+        const sub = document.getElementById('side-engine-sub');
+        const connected = state.engine.provider !== 'local' && state.engine.apiKey;
+        if (connected) {
+          dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+          const m = shortModelName(state.engine.model);
+          badge.textContent = m;
+          badge.className = 'text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 shrink-0';
+          sub.textContent = `${m} · Đang kết nối`;
+        } else {
+          dot.className = 'w-2 h-2 rounded-full bg-stone-400';
+          const info = getLevelInfo();
+          badge.textContent = `Cục bộ · Cấp ${info.lvl}`;
+          badge.className = 'text-[11px] font-medium px-2 py-0.5 rounded-full bg-stone-200/80 text-stone-600 shrink-0';
+          sub.textContent = 'Mã nguồn mở · Tự học';
+        }
       }
 
       function renderBrainStats() {
@@ -479,67 +560,85 @@
         document.getElementById('side-brain-count').textContent = state.brain.length;
         document.getElementById('side-good-count').textContent = state.stats.goodFeedback;
         document.getElementById('sidebar-mem-badge').textContent = state.brain.length;
-        document.getElementById('header-badge').textContent = `Cấp ${info.lvl} · ${state.brain.length} nhớ`;
-        document.getElementById('modal-brain-subtitle').textContent = `Cấp ${info.lvl} (${info.name}) · Đã học ${state.brain.length} kiến thức mới`;
+        document.getElementById('modal-brain-subtitle').textContent = `Cấp ${info.lvl} (${info.name}) · ${state.brain.length} kiến thức sẽ được nạp cho mô hình AI`;
+        renderEngineBadge();
       }
 
       function learnItem(q, a, source = 'Bạn dạy') {
-        const qClean = q.trim();
-        const aClean = a.trim();
-        if (!qClean || !aClean) return null;
-        const normQ = normalize(qClean);
-        const existing = state.brain.find(item => normalize(item.q) === normQ);
-        if (existing) {
-          existing.a = aClean;
-          existing.source = source;
-          existing.score = (existing.score || 1) + 0.1;
-          existing.createdAt = Date.now();
-          saveJSON(STORAGE_KEY_BRAIN, state.brain);
-          renderBrainList();
-          renderBrainStats();
-          return existing;
-        }
-        const entry = {
-          id: 'b_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-          q: qClean,
-          a: aClean,
-          source,
-          score: 1,
-          createdAt: Date.now()
-        };
+        const qc = q.trim(), ac = a.trim();
+        if (!qc || !ac) return null;
+        const normQ = normalize(qc);
+        const ex = state.brain.find(it => normalize(it.q) === normQ);
+        if (ex) { ex.a = ac; ex.source = source; ex.score = (ex.score || 1) + 0.1; ex.createdAt = Date.now(); saveJSON(STORAGE_KEY_BRAIN, state.brain); renderBrainList(); renderBrainStats(); return ex; }
+        const entry = { id: 'b_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), q: qc, a: ac, source, score: 1, createdAt: Date.now() };
         state.brain.unshift(entry);
         saveJSON(STORAGE_KEY_BRAIN, state.brain);
-        renderBrainList();
-        renderBrainStats();
+        renderBrainList(); renderBrainStats();
         return entry;
       }
 
-      // Safe Arithmetic Parser (no eval)
+      // Retrieve most relevant brain items to inject into the LLM (Client-side RAG!)
+      function buildMemoryContext(query) {
+        if (!state.brain.length) return '';
+        const scored = state.brain.map(item => ({ item, s: similarity(query, item.q + ' ' + item.a) }))
+          .sort((x, y) => y.s - x.s);
+        const picked = scored.filter(x => x.s > 0.18).slice(0, 5).map(x => x.item);
+        const fallback = picked.length ? picked : state.brain.slice(0, 5);
+        return '\n\n[BỘ NHỚ RIÊNG CỦA OCTAHI AI — ưu tiên tuân theo & sử dụng]:\n' +
+          fallback.map(m => `- ${m.q}: ${m.a.slice(0, 360)}`).join('\n');
+      }
+
+      async function callOpenSourceLLM(userText, historyMessages) {
+        const endpoint = PROVIDER_ENDPOINTS[state.engine.provider];
+        if (!endpoint || !state.engine.apiKey) return null;
+
+        const sysPrompt = state.engine.systemPrompt + buildMemoryContext(userText);
+        const msgs = [{ role: 'system', content: sysPrompt }];
+        historyMessages.slice(-10).forEach(m => {
+          msgs.push({ role: m.role === 'ai' ? 'assistant' : 'user', content: m.text });
+        });
+
+        const headers = {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${state.engine.apiKey}`
+        };
+        if (state.engine.provider === 'openrouter') {
+          headers['X-Title'] = 'OCTAHI AI';
+        }
+
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({
+            model: state.engine.model,
+            messages: msgs,
+            temperature: 0.65,
+            max_tokens: 1800
+          })
+        });
+        if (!res.ok) {
+          let detail = '';
+          try { const errJson = await res.json(); detail = errJson?.error?.message || ''; } catch (e) {}
+          throw new Error(`HTTP ${res.status}${detail ? ': ' + detail : ''}`);
+        }
+        const data = await res.json();
+        let replyText = data?.choices?.[0]?.message?.content || '';
+        // Strip <think>...</think> reasoning blocks if returned by Qwen/DeepSeek R1 so output stays crisp
+        replyText = replyText.replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
+        return replyText || 'Không nhận được phản hồi từ mô hình.';
+      }
+
+      // Safe math
       function tryMath(text) {
-        let expr = text.trim()
-          .replace(/^(tính\s+giúp|tính\s+hộ|tính|bằng\s+mấy|bằng\s+bao\s+nhiêu)\s+/i, '')
-          .replace(/[?=]/g, '').replace(/×/g, '*').replace(/÷/g, '/').replace(/,/g, '.').trim();
+        let expr = text.trim().replace(/^(tính\s+giúp|tính\s+hộ|tính)\s+/i, '').replace(/[?=]/g, '').replace(/×/g, '*').replace(/÷/g, '/').replace(/,/g, '.').trim();
         if (!/^[\d\s+\-*/().^%]+$/.test(expr) || !/[+\-*/^%]/.test(expr) || !/\d/.test(expr)) return null;
         try {
-          const tokens = [];
-          let i = 0;
+          const tokens = []; let i = 0;
           while (i < expr.length) {
             const c = expr[i];
             if (/\s/.test(c)) { i++; continue; }
-            if (/\d|\./.test(c)) {
-              let num = '';
-              while (i < expr.length && /\d|\./.test(expr[i])) num += expr[i++];
-              tokens.push({ t: 'n', v: parseFloat(num) });
-              continue;
-            }
-            if ('+-*/^()%'.includes(c)) {
-              if (c === '-' && (tokens.length === 0 || (tokens[tokens.length - 1].t === 'o' && tokens[tokens.length - 1].v !== ')'))) {
-                tokens.push({ t: 'n', v: 0 });
-              }
-              tokens.push({ t: 'o', v: c });
-              i++;
-              continue;
-            }
+            if (/\d|\./.test(c)) { let n = ''; while (i < expr.length && /\d|\./.test(expr[i])) n += expr[i++]; tokens.push({ t: 'n', v: parseFloat(n) }); continue; }
+            if ('+-*/^()%'.includes(c)) { if (c === '-' && (tokens.length === 0 || (tokens[tokens.length - 1].t === 'o' && tokens[tokens.length - 1].v !== ')'))) tokens.push({ t: 'n', v: 0 }); tokens.push({ t: 'o', v: c }); i++; continue; }
             return null;
           }
           const prec = { '+': 1, '-': 1, '*': 2, '/': 2, '%': 2, '^': 3 };
@@ -547,14 +646,8 @@
           for (const tk of tokens) {
             if (tk.t === 'n') out.push(tk.v);
             else if (tk.v === '(') ops.push('(');
-            else if (tk.v === ')') {
-              while (ops.length && ops[ops.length - 1] !== '(') out.push(ops.pop());
-              if (!ops.length) return null;
-              ops.pop();
-            } else {
-              while (ops.length && ops[ops.length - 1] !== '(' && (prec[ops[ops.length - 1]] > prec[tk.v] || (prec[ops[ops.length - 1]] === prec[tk.v] && tk.v !== '^'))) out.push(ops.pop());
-              ops.push(tk.v);
-            }
+            else if (tk.v === ')') { while (ops.length && ops[ops.length - 1] !== '(') out.push(ops.pop()); if (!ops.length) return null; ops.pop(); }
+            else { while (ops.length && ops[ops.length - 1] !== '(' && (prec[ops[ops.length - 1]] > prec[tk.v] || (prec[ops[ops.length - 1]] === prec[tk.v] && tk.v !== '^'))) out.push(ops.pop()); ops.push(tk.v); }
           }
           while (ops.length) { const o = ops.pop(); if (o === '(') return null; out.push(o); }
           const st = [];
@@ -563,60 +656,41 @@
             else {
               if (st.length < 2) return null;
               const b = st.pop(), a = st.pop();
-              if (it === '+') st.push(a + b);
-              else if (it === '-') st.push(a - b);
-              else if (it === '*') st.push(a * b);
+              if (it === '+') st.push(a + b); else if (it === '-') st.push(a - b); else if (it === '*') st.push(a * b);
               else if (it === '/') { if (b === 0) return null; st.push(a / b); }
-              else if (it === '%') st.push(a % b);
-              else if (it === '^') st.push(Math.pow(a, b));
+              else if (it === '%') st.push(a % b); else if (it === '^') st.push(Math.pow(a, b));
             }
           }
           if (st.length !== 1 || !Number.isFinite(st[0])) return null;
-          const res = st[0];
-          return { expr, formatted: Number.isInteger(res) ? res.toLocaleString('vi-VN') : parseFloat(res.toFixed(6)).toString() };
+          return { expr, formatted: Number.isInteger(st[0]) ? st[0].toLocaleString('vi-VN') : parseFloat(st[0].toFixed(6)).toString() };
         } catch (e) { return null; }
       }
 
-      function tryTimeDate(norm) {
-        const now = new Date();
-        const isTime = /(may gio|gio hien tai|bay gio)/.test(norm);
-        const isDate = /(hom nay ngay|ngay bao nhieu|thu may)/.test(norm);
-        if (!isTime && !isDate) return null;
-        const days = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
-        const t = now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
-        const d = `${days[now.getDay()]}, ngày ${now.getDate()}/${now.getMonth() + 1}/${now.getFullYear()}`;
-        return isTime && isDate ? `Bây giờ là **${t}** (${d}).` : isTime ? `Bây giờ là **${t}**.` : `Hôm nay là **${d}**.`;
-      }
-
-      // Public Wikipedia Vietnamese lookup (zero AI API, pure open encyclopedia)
       async function lookupWikipedia(query) {
-        const cleanQ = query
-          .replace(/(là gì|là ai|ở đâu|như thế nào|nghĩa là gì|có nghĩa là gì|giải thích|cho tôi biết về|nói về|hãy kể về)\s*/gi, '')
-          .replace(/[?!.]/g, '')
-          .trim();
+        const qLower = query.toLowerCase().trim();
+        const isPersonal = /\b(tao|tớ|mình|tôi|mày|chủ nhân|tạo ra mày|bố mày|anh mày|em mày|nhớ tao|biết tao|của tao|của mày)\b/i.test(qLower);
+        if (isPersonal) return null;
+        const isQuestion = /(là gì|là ai|ở đâu|như thế nào|nghĩa là gì|giải thích|cho tôi biết|lịch sử|tại sao|vì sao|\?)/i.test(qLower);
+        const words = qLower.replace(/[?!.,]/g, '').split(/\s+/).filter(Boolean);
+        if (!isQuestion && words.length > 4) return null;
+        const cleanQ = query.replace(/(là gì|là ai|ở đâu|như thế nào|nghĩa là gì|giải thích|cho tôi biết về|hãy cho biết)\s*/gi, '').replace(/[?!.]/g, '').trim();
         if (cleanQ.length < 2) return null;
         try {
-          const searchUrl = `https://vi.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(cleanQ)}&utf8=&format=json&origin=*&srlimit=1`;
-          const sRes = await fetch(searchUrl);
+          const sRes = await fetch(`https://vi.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(cleanQ)}&utf8=&format=json&origin=*&srlimit=1`);
           if (!sRes.ok) return null;
-          const sData = await sRes.json();
-          const hit = sData?.query?.search?.[0];
+          const hit = (await sRes.json())?.query?.search?.[0];
           if (!hit || !hit.title) return null;
-
-          const sumUrl = `https://vi.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(hit.title)}`;
-          const sumRes = await fetch(sumUrl);
+          const titleNorm = normalizeText(hit.title);
+          const cleanNorm = normalizeText(cleanQ);
+          const qTokens = cleanNorm.split(' ').filter(t => t.length >= 2);
+          const matched = qTokens.some(t => titleNorm.includes(t));
+          if (!matched) return null;
+          const sumRes = await fetch(`https://vi.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(hit.title)}`);
           if (!sumRes.ok) return null;
           const sumData = await sumRes.json();
           if (!sumData.extract) return null;
-
-          return {
-            title: sumData.title,
-            extract: sumData.extract,
-            url: sumData?.content_urls?.desktop?.page || ''
-          };
-        } catch (e) {
-          return null;
-        }
+          return { title: sumData.title, extract: sumData.extract };
+        } catch (e) { return null; }
       }
 
       function buildPomodoroCode() {
@@ -659,168 +733,137 @@
         return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
       }
 
-      // --- Core Independent Brain Engine ---
-      async function think(userText, fileData) {
+      async function think(userText, fileData, historyMsgs) {
         const trimmed = userText.trim();
-        const norm = normalize(trimmed);
 
-        // 1. Document ingestion -> split & learn into local brain!
+        // 1. Document ingestion -> learn chunks into Brain
         if (fileData) {
           const content = String(fileData.data || '');
           const chunks = content.split(/\n{2,}/).map(c => c.trim()).filter(c => c.length > 20).slice(0, 20);
-          if (chunks.length) {
-            chunks.forEach((chunk, idx) => {
-              learnItem(`${fileData.name} đoạn ${idx + 1} ${chunk.slice(0, 80)}`, chunk.slice(0, 420), `Tài liệu: ${fileData.name}`);
-            });
-            addXp(25);
-            return {
-              text: `Đã đọc và **học xong ${chunks.length} đoạn kiến thức** từ tài liệu **${fileData.name}** (+25 XP)! Từ giờ bạn có thể hỏi bất kỳ điều gì liên quan đến tệp này.`,
-              source: 'Đã nạp tài liệu',
-              learned: true
-            };
-          }
-          learnItem(fileData.name, content.slice(0, 400), `Tài liệu: ${fileData.name}`);
-          addXp(15);
-          return { text: `Đã lưu nội dung **${fileData.name}** vào bộ não (+15 XP).`, source: 'Đã nạp tài liệu' };
+          chunks.forEach((c, i) => learnItem(`${fileData.name} #${i + 1} ${c.slice(0, 70)}`, c.slice(0, 420), `Tài liệu: ${fileData.name}`));
+          if (!chunks.length) learnItem(fileData.name, content.slice(0, 400), `Tài liệu: ${fileData.name}`);
+          addXp(25);
+          return { text: `Đã nạp xong **${Math.max(1, chunks.length)} đoạn** từ **${fileData.name}** vào bộ não (+25 XP). Từ giờ mô hình AI sẽ đọc dữ liệu này khi bạn hỏi liên quan!`, source: 'Đã nạp tài liệu' };
         }
 
-        // 2. Direct teach command: "Dạy: hỏi => đáp"
+        // 2. Direct teach command
         const teachMatch = trimmed.match(/^(?:dạy|học|day|hoc|nhớ|ghi nhớ)\s*:\s*(.+?)\s*(?:=>|->|=)\s*(.+)$/i);
         if (teachMatch) {
           learnItem(teachMatch[1], teachMatch[2], 'Bạn dạy');
           addXp(15);
-          return {
-            text: `Đã học và ghi nhớ vĩnh viễn (+15 XP)!\n- **Hỏi:** ${teachMatch[1].trim()}\n- **Đáp:** ${teachMatch[2].trim()}`,
-            source: 'Tự học',
-            questionRef: teachMatch[1].trim()
-          };
+          return { text: `Đã ghi nhớ (+15 XP)!\n- **Hỏi:** ${teachMatch[1].trim()}\n- **Đáp:** ${teachMatch[2].trim()}`, source: 'Tự học', questionRef: teachMatch[1].trim() };
         }
 
-        // 3. Safe math solver
-        const math = tryMath(trimmed);
-        if (math) {
+        // 3. Explicit local image concept tool
+        if (state.activeTools.image) {
           addXp(5);
-          return { text: `Kết quả của \`${math.expr}\` là **${math.formatted}**.`, source: 'Tính toán' };
+          return { text: `Concept đồ họa cho: **${trimmed}**`, source: 'Tạo ảnh', imageUrl: generateConceptSvgDataUrl(trimmed) };
         }
 
-        // 4. Time / Date
-        const td = tryTimeDate(norm);
-        if (td) return { text: td, source: 'Đồng hồ' };
-
-        // 5. Image Concept tool
-        if (state.activeTools.image || /^(tạo ảnh|vẽ ảnh|vẽ logo)/i.test(trimmed)) {
-          addXp(5);
-          return { text: `Concept đồ họa tạo cục bộ cho: **${trimmed}**`, source: 'Tạo ảnh', imageUrl: generateConceptSvgDataUrl(trimmed) };
-        }
-
-        // 6. Code / Mini App builder
-        if (state.activeTools.code || /pomodoro|viết code|tạo app|đồng hồ/i.test(trimmed)) {
-          addXp(10);
-          return { text: `Ứng dụng **OCTAHI Focus** (chạy độc lập, bấm **▶ Chạy thử** để mở):\n\`\`\`html\n${buildPomodoroCode()}\n\`\`\``, source: 'Code' };
-        }
-
-        // 7. Search learned Brain first (higher priority!)
-        let bestBrain = null;
-        let bestBrainScore = 0;
-        for (const item of state.brain) {
-          const boost = Math.min(0.15, ((item.score || 1) - 1) * 0.08);
-          const s = similarity(trimmed, item.q) + boost;
-          if (s > bestBrainScore) {
-            bestBrainScore = s;
-            bestBrain = item;
-          }
-        }
-        if (bestBrain && bestBrainScore >= 0.42) {
-          addXp(4);
-          return {
-            text: bestBrain.a,
-            source: `Bộ não (${bestBrain.source})`,
-            brainId: bestBrain.id,
-            questionRef: trimmed
-          };
-        }
-
-        // 8. Search built-in Core KB
-        let bestCore = null;
-        let bestCoreScore = 0;
-        for (const item of CORE_KB) {
-          const s = similarity(trimmed, item.q);
-          if (s > bestCoreScore) {
-            bestCoreScore = s;
-            bestCore = item;
-          }
-        }
-        if (bestCore && bestCoreScore >= 0.36) {
-          addXp(3);
-          return { text: bestCore.a, source: 'Tri thức gốc', questionRef: trimmed };
-        }
-
-        // 9. Autonomous Learning from Wikipedia Tiếng Việt (if enabled)
-        if (state.activeTools.autoLearn) {
-          const wiki = await lookupWikipedia(trimmed);
-          if (wiki) {
-            const shortExtract = wiki.extract.length > 520 ? wiki.extract.slice(0, 520).trim() + '...' : wiki.extract;
-            const learnedText = `**${wiki.title}**\n${shortExtract}${wiki.url ? `\n\n*(Đã tự học & lưu vào bộ não từ bách khoa mở)*` : ''}`;
-            const saved = learnItem(trimmed, learnedText, 'Tự học (Wikipedia)');
-            addXp(20);
+        // 4. Connected Open-Source LLM (Llama / Qwen / DeepSeek via Groq or OpenRouter!)
+        if (state.engine.provider !== 'local' && state.engine.apiKey) {
+          try {
+            const replyText = await callOpenSourceLLM(trimmed, historyMsgs);
+            addXp(8);
             return {
-              text: learnedText,
-              source: 'Vừa tự học (+20 XP)',
-              brainId: saved ? saved.id : null,
+              text: replyText,
+              source: shortModelName(state.engine.model),
+              questionRef: trimmed
+            };
+          } catch (err) {
+            return {
+              text: `Chưa gọi được mô hình **${shortModelName(state.engine.model)}** (${err.message}).\nHãy kiểm tra lại **API Key** trong menu → **Cài đặt não AI (Llama/Qwen)** nhé!`,
+              source: 'Lỗi kết nối',
               questionRef: trimmed
             };
           }
         }
 
-        // 10. Ask user to teach so OCTAHI gets smarter!
+        // 5. Fallback local mode (when user hasn't entered a free key yet)
+        const introMatch = trimmed.match(/(?:tao|tôi|mình|tớ|anh|em)\s+(?:tên\s+)?là\s+([^.,!?\n]{2,45})/i);
+        if (introMatch) {
+          const rawName = introMatch[1].replace(/\b(chủ nhân|người tạo|sếp|boss|admin|chủ)(?:\s+của\s+(?:mày|bạn|em|octahi))?\b.*$/i, '').trim();
+          const isOwner = /chủ nhân|người tạo|sếp|boss|admin/i.test(trimmed);
+          const label = rawName || 'bạn';
+          const memAnswer = isOwner ? `${label} là chủ nhân của OCTAHI AI.` : `Bạn tên là ${label}.`;
+          learnItem('bạn tên là gì', memAnswer, 'Bạn dạy');
+          learnItem('chủ nhân của mày là ai', memAnswer, 'Bạn dạy');
+          learnItem('tao là ai', memAnswer, 'Bạn dạy');
+          addXp(15);
+          return {
+            text: `Rõ rồi${rawName ? ' **' + rawName + '**' : ''}! Mình đã ghi nhớ ${isOwner ? 'bạn là chủ nhân của mình' : 'tên của bạn'} vào bộ não (+15 XP).
+
+Lưu ý nhỏ: hiện mình đang ở chế độ **Cục bộ** (chưa gắn Key miễn phí), nên hãy mở **menu ☰ → Cài đặt não AI** để bật **Llama 3.3 70B / Qwen 3** nói chuyện thông minh hơn nhé!`,
+            source: 'Đã ghi nhớ (+15 XP)',
+            questionRef: 'tao là ai'
+          };
+        }
+        const math = tryMath(trimmed);
+        if (math) { addXp(5); return { text: `Kết quả \`${math.expr}\` = **${math.formatted}**.`, source: 'Tính toán' }; }
+        if (state.activeTools.code || /pomodoro|viết code|tạo app/i.test(trimmed)) {
+          addXp(10);
+          return { text: `Ứng dụng **OCTAHI Focus** (bấm **▶ Chạy thử** để mở):\n\`\`\`html\n${buildPomodoroCode()}\n\`\`\``, source: 'Code' };
+        }
+
+        let bestBrain = null, bestS = 0;
+        for (const it of state.brain) {
+          const s = similarity(trimmed, it.q);
+          if (s > bestS) { bestS = s; bestBrain = it; }
+        }
+        if (bestBrain && bestS >= 0.42) { addXp(4); return { text: bestBrain.a, source: `Bộ não (${bestBrain.source})`, brainId: bestBrain.id, questionRef: trimmed }; }
+
+        let bestCore = null, bestCS = 0;
+        for (const it of CORE_KB) { const s = similarity(trimmed, it.q); if (s > bestCS) { bestCS = s; bestCore = it; } }
+        if (bestCore && bestCS >= 0.38) { addXp(3); return { text: bestCore.a, source: 'Cơ bản', questionRef: trimmed }; }
+
+        if (state.activeTools.autoLearn) {
+          const wiki = await lookupWikipedia(trimmed);
+          if (wiki) {
+            const ex = wiki.extract.length > 520 ? wiki.extract.slice(0, 520).trim() + '...' : wiki.extract;
+            const txt = `**${wiki.title}**\n${ex}\n\n*(Đã tự lưu vào bộ nhớ. Để suy luận thông minh như ChatGPT, hãy gắn Key miễn phí trong **Cài đặt não AI**!)*`;
+            const sv = learnItem(trimmed, txt, 'Wikipedia');
+            addXp(20);
+            return { text: txt, source: 'Wikipedia (+20 XP)', brainId: sv ? sv.id : null, questionRef: trimmed };
+          }
+        }
+
         return {
-          text: `Mình chưa học về **"${trimmed}"**.\nBạn có thể **dạy ngay** để lần sau mình biết mãi:\n- Gõ: \`Dạy: ${trimmed} => câu trả lời\`\n- Hoặc bấm nút **👎 Sửa** ở dưới câu này để điền đáp án cho mình!`,
-          source: 'Chưa biết',
+          text: `Mình đang ở chế độ **Cục bộ** nên chưa suy luận sâu được.\nĐể **OCTAHI AI** khôn vượt trội bằng **Llama 3.3 70B / Qwen / DeepSeek (miễn phí)**: mở **menu ☰ → Cài đặt não AI** rồi dán Key lấy từ \`console.groq.com\` hoặc \`openrouter.ai\`.`,
+          source: 'Chế độ cục bộ',
           questionRef: trimmed
         };
       }
 
       // --- UI Helpers ---
       function copyToClipboard(text, msg = 'Đã sao chép') {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(() => toast(msg)).catch(() => fallbackCopy(text, msg));
-        } else { fallbackCopy(text, msg); }
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => toast(msg)).catch(() => fbCopy(text, msg));
+        else fbCopy(text, msg);
       }
-      function fallbackCopy(text, msg) {
-        const ta = document.createElement('textarea');
-        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      function fbCopy(text, msg) {
+        const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
         document.body.appendChild(ta); ta.select();
         try { document.execCommand('copy'); toast(msg); } catch (e) { toast('Không thể sao chép'); }
         ta.remove();
       }
-
       function speakText(text) {
         if (!('speechSynthesis' in window)) { toast('Máy chưa hỗ trợ đọc văn bản'); return; }
         window.speechSynthesis.cancel();
         const plain = text.replace(/```[\s\S]*?```/g, ' đoạn mã ').replace(/[*#`>_]/g, '');
-        const utter = new SpeechSynthesisUtterance(plain);
-        utter.lang = 'vi-VN'; utter.rate = 1.02;
-        window.speechSynthesis.speak(utter);
+        const u = new SpeechSynthesisUtterance(plain); u.lang = 'vi-VN'; u.rate = 1.03;
+        window.speechSynthesis.speak(u);
       }
-
       function createConversation(title = 'Cuộc trò chuyện mới') {
         const conv = { id: 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), title, messages: [] };
-        state.convs.unshift(conv);
-        state.activeConvId = conv.id;
-        saveJSON(STORAGE_KEY_CONVS, state.convs);
-        renderSidebar(); renderChat();
+        state.convs.unshift(conv); state.activeConvId = conv.id;
+        saveJSON(STORAGE_KEY_CONVS, state.convs); renderSidebar(); renderChat();
       }
-
-      function getActiveConv() {
-        return state.convs.find(c => c.id === state.activeConvId) || state.convs[0];
-      }
+      function getActiveConv() { return state.convs.find(c => c.id === state.activeConvId) || state.convs[0]; }
 
       const codeCache = {};
       function formatMsg(text) {
         return text.split(/(```[\s\S]*?```)/g).map(part => {
           if (part.startsWith('```') && part.endsWith('```')) {
-            const inner = part.slice(3, -3);
-            const nl = inner.indexOf('\n');
+            const inner = part.slice(3, -3), nl = inner.indexOf('\n');
             const lang = nl > -1 ? inner.slice(0, nl).trim().toLowerCase() : 'code';
             const code = nl > -1 ? inner.slice(nl + 1) : inner;
             const cid = 'cd_' + Math.random().toString(36).slice(2, 9);
@@ -841,6 +884,7 @@
           s = s.replace(/\*\*(.+?)\*\*/g, '<strong class="font-semibold text-stone-950">$1</strong>');
           s = s.replace(/\*(.+?)\*/g, '<em class="italic text-stone-500">$1</em>');
           s = s.replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded-md bg-stone-200/75 text-stone-800 text-[13px] font-mono">$1</code>');
+          s = s.replace(/^###\s?(.+)$/gm, '<div class="font-semibold text-stone-950 text-[15px] mt-3 mb-1">$1</div>');
           s = s.replace(/^- (.+)$/gm, '<div class="flex gap-2 my-0.5"><span class="text-stone-400">•</span><span>$1</span></div>');
           s = s.replace(/\n/g, '<br/>');
           return s;
@@ -856,18 +900,16 @@
             ${state.convs.length > 1 ? `<button data-dc="${c.id}" class="btn-dc opacity-60 sm:opacity-0 group-hover:opacity-100 text-stone-400 hover:text-rose-600 p-0.5 text-xs">✕</button>` : ''}
           </div>`;
         }).join('');
-        list.querySelectorAll('[data-cid]').forEach(el => el.addEventListener('click', (e) => {
+        list.querySelectorAll('[data-cid]').forEach(el => el.addEventListener('click', e => {
           if (e.target.closest('.btn-dc')) return;
-          state.activeConvId = el.getAttribute('data-cid');
-          renderSidebar(); renderChat(); closeSidebar();
+          state.activeConvId = el.getAttribute('data-cid'); renderSidebar(); renderChat(); closeSidebar();
         }));
-        list.querySelectorAll('.btn-dc').forEach(b => b.addEventListener('click', (e) => {
+        list.querySelectorAll('.btn-dc').forEach(b => b.addEventListener('click', e => {
           e.stopPropagation();
           const id = b.getAttribute('data-dc');
           state.convs = state.convs.filter(c => c.id !== id);
           if (state.activeConvId === id && state.convs.length) state.activeConvId = state.convs[0].id;
-          saveJSON(STORAGE_KEY_CONVS, state.convs);
-          renderSidebar(); renderChat();
+          saveJSON(STORAGE_KEY_CONVS, state.convs); renderSidebar(); renderChat();
         }));
       }
 
@@ -876,26 +918,20 @@
         const f = normalize(filter);
         const items = f ? state.brain.filter(it => normalize(it.q + ' ' + it.a).includes(f)) : state.brain;
         if (!items.length) {
-          list.innerHTML = `<div class="text-xs text-stone-400 text-center py-8 bg-stone-50 rounded-2xl border border-dashed border-stone-200">
-            ${f ? 'Không tìm thấy mục phù hợp.' : 'Bộ não tự học còn trống.<br/>Hãy thử hỏi 1 chủ đề bất kỳ (VD: <em>Lỗ đen là gì?</em>) hoặc dạy câu đầu tiên!'}
-          </div>`;
+          list.innerHTML = `<div class="text-xs text-stone-400 text-center py-8 bg-stone-50 rounded-2xl border border-dashed border-stone-200">${f ? 'Không tìm thấy.' : 'Chưa có kiến thức tự dạy nào.'}</div>`;
           return;
         }
-        list.innerHTML = items.map(it => `
-          <div class="p-3 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-1">
-            <div class="flex items-start justify-between gap-2">
-              <div class="text-xs font-semibold text-stone-900 leading-snug">${escapeHtml(it.q)}</div>
-              <button data-db="${it.id}" class="btn-db text-stone-400 hover:text-rose-600 text-xs shrink-0 px-1">✕</button>
-            </div>
-            <div class="text-xs text-stone-600 leading-relaxed line-clamp-3">${escapeHtml(it.a.replace(/\*\*/g, ''))}</div>
-            <div class="text-[10px] text-amber-700 font-medium">${escapeHtml(it.source || 'Tự học')}</div>
+        list.innerHTML = items.map(it => `<div class="p-3 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-1">
+          <div class="flex items-start justify-between gap-2">
+            <div class="text-xs font-semibold text-stone-900">${escapeHtml(it.q)}</div>
+            <button data-db="${it.id}" class="btn-db text-stone-400 hover:text-rose-600 text-xs shrink-0 px-1">✕</button>
           </div>
-        `).join('');
+          <div class="text-xs text-stone-600 leading-relaxed line-clamp-3">${escapeHtml(it.a.replace(/\*\*/g, ''))}</div>
+          <div class="text-[10px] text-amber-700 font-medium">${escapeHtml(it.source || 'Tự học')}</div>
+        </div>`).join('');
         list.querySelectorAll('.btn-db').forEach(b => b.addEventListener('click', () => {
           state.brain = state.brain.filter(x => x.id !== b.getAttribute('data-db'));
-          saveJSON(STORAGE_KEY_BRAIN, state.brain);
-          renderBrainList(document.getElementById('brain-search').value);
-          renderBrainStats();
+          saveJSON(STORAGE_KEY_BRAIN, state.brain); renderBrainList(document.getElementById('brain-search').value); renderBrainStats();
         }));
       }
 
@@ -907,10 +943,7 @@
         if (state.pendingFile) chips.push(`<button id="rm-file" class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-white border border-stone-300 text-stone-700 shadow-sm max-w-[200px] truncate">📄 ${escapeHtml(state.pendingFile.name)} ×</button>`);
         row.innerHTML = chips.join('');
         row.classList.toggle('hidden', !chips.length);
-        row.querySelectorAll('.ut').forEach(b => b.addEventListener('click', () => {
-          state.activeTools[b.getAttribute('data-ut')] = false;
-          syncToolSheet(); renderActiveChips();
-        }));
+        row.querySelectorAll('.ut').forEach(b => b.addEventListener('click', () => { state.activeTools[b.getAttribute('data-ut')] = false; syncToolSheet(); renderActiveChips(); }));
         const rf = document.getElementById('rm-file');
         if (rf) rf.addEventListener('click', () => { state.pendingFile = null; document.getElementById('file-input').value = ''; renderActiveChips(); });
       }
@@ -929,6 +962,7 @@
         const conv = getActiveConv();
         const box = document.getElementById('chat-container');
         if (!conv || !conv.messages.length) {
+          const connected = state.engine.provider !== 'local' && state.engine.apiKey;
           box.innerHTML = `
             <div class="min-h-[60dvh] flex flex-col items-center justify-center text-center px-2 fade-up">
               <div class="w-14 h-14 rounded-2xl bg-stone-900 flex items-center justify-center mb-5 shadow-md">
@@ -937,27 +971,28 @@
                   <circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/>
                 </svg>
               </div>
-              <h1 class="text-[28px] sm:text-[34px] font-semibold tracking-tight text-stone-900">Tôi có thể học gì hôm nay?</h1>
-              <p class="text-[14px] text-stone-500 mt-1.5 max-w-sm">Hoạt động độc lập 100% — tự học từ Wikipedia, tài liệu riêng và mọi điều bạn dạy.</p>
+              <h1 class="text-[28px] sm:text-[34px] font-semibold tracking-tight text-stone-900">Tôi có thể giúp gì?</h1>
+              <p class="text-[14px] text-stone-500 mt-1.5 max-w-sm">${connected ? `Đang chạy <strong>${escapeHtml(shortModelName(state.engine.model))}</strong> kèm bộ nhớ tự học riêng của bạn.` : 'Gắn não <strong>Llama 3.3 / Qwen / DeepSeek</strong> miễn phí để thông minh vượt trội.'}</p>
               <div class="mt-7 w-full max-w-md space-y-2">
-                <button data-st="wiki" class="st w-full flex items-center justify-between px-4 py-3.5 rounded-2xl bg-white hover:bg-stone-50 border border-stone-200/90 shadow-sm text-left transition-all">
+                ${!connected ? `
+                <button data-st="engine" class="st w-full flex items-center justify-between px-4 py-3.5 rounded-2xl bg-amber-50 hover:bg-amber-100/80 border border-amber-200 shadow-sm text-left transition-all">
                   <div>
-                    <div class="text-[14px] font-medium text-stone-900">Hỏi kiến thức mới để AI tự học</div>
-                    <div class="text-xs text-stone-500 mt-0.5">Ví dụ: Lỗ đen vũ trụ là gì?</div>
+                    <div class="text-[14px] font-semibold text-stone-900">⚡ Kết nối Llama / Qwen miễn phí</div>
+                    <div class="text-xs text-amber-800 mt-0.5">Mất 30 giây · Không dùng ChatGPT hay Gemini</div>
+                  </div>
+                  <span class="text-amber-700 text-lg">›</span>
+                </button>` : ''}
+                <button data-st="ask" class="st w-full flex items-center justify-between px-4 py-3.5 rounded-2xl bg-white hover:bg-stone-50 border border-stone-200/90 shadow-sm text-left transition-all">
+                  <div>
+                    <div class="text-[14px] font-medium text-stone-900">Phân tích &amp; giải thích sâu</div>
+                    <div class="text-xs text-stone-500 mt-0.5">Hỏi bất kỳ chủ đề khoa học, kinh doanh, đời sống</div>
                   </div>
                   <span class="text-stone-300 text-lg">›</span>
                 </button>
                 <button data-st="teach" class="st w-full flex items-center justify-between px-4 py-3.5 rounded-2xl bg-white hover:bg-stone-50 border border-stone-200/90 shadow-sm text-left transition-all">
                   <div>
-                    <div class="text-[14px] font-medium text-stone-900">Dạy kiến thức riêng của bạn</div>
-                    <div class="text-xs text-stone-500 mt-0.5">Ghi nhớ vĩnh viễn trên thiết bị</div>
-                  </div>
-                  <span class="text-stone-300 text-lg">›</span>
-                </button>
-                <button data-st="code" class="st w-full flex items-center justify-between px-4 py-3.5 rounded-2xl bg-white hover:bg-stone-50 border border-stone-200/90 shadow-sm text-left transition-all">
-                  <div>
-                    <div class="text-[14px] font-medium text-stone-900">Tạo đồng hồ Pomodoro mini</div>
-                    <div class="text-xs text-stone-500 mt-0.5">Chạy thử trực tiếp không cần internet</div>
+                    <div class="text-[14px] font-medium text-stone-900">Dạy kiến thức riêng cho AI</div>
+                    <div class="text-xs text-stone-500 mt-0.5">Sẽ được gửi kèm mỗi lần trò chuyện</div>
                   </div>
                   <span class="text-stone-300 text-lg">›</span>
                 </button>
@@ -965,30 +1000,27 @@
             </div>`;
           box.querySelectorAll('.st').forEach(b => b.addEventListener('click', () => {
             const t = b.getAttribute('data-st');
-            if (t === 'wiki') sendMessage('Lỗ đen vũ trụ là gì?');
+            if (t === 'engine') openEngineModal();
             else if (t === 'teach') { renderBrainList(); openModal('modal-brain'); }
-            else sendMessage('Tạo đồng hồ Pomodoro');
+            else sendMessage('Giải thích đơn giản cách não bộ con người ghi nhớ thông tin');
           }));
           return;
         }
 
         box.innerHTML = conv.messages.map((m, i) => {
           if (m.role === 'user') {
-            return `<div class="flex justify-end fade-up">
-              <div class="max-w-[85%] sm:max-w-[75%] rounded-[22px] rounded-br-md bg-[#EFECE6] text-stone-900 px-4 py-2.5 text-[15px] leading-relaxed">
-                ${escapeHtml(m.text).replace(/\n/g, '<br/>')}
-              </div>
-            </div>`;
+            return `<div class="flex justify-end fade-up"><div class="max-w-[85%] sm:max-w-[75%] rounded-[22px] rounded-br-md bg-[#EFECE6] text-stone-900 px-4 py-2.5 text-[15px] leading-relaxed">${escapeHtml(m.text).replace(/\n/g, '<br/>')}</div></div>`;
           }
           const imgHtml = m.imageUrl ? `<div class="mt-3 rounded-2xl overflow-hidden border border-stone-200 shadow-sm"><img src="${m.imageUrl}" alt="Concept" class="w-full h-auto block"/></div>` : '';
-          const fbDone = m.feedback === 'good' ? 'text-emerald-700 font-semibold' : 'hover:text-stone-800';
           return `<div class="flex items-start gap-3 fade-up">
-            <div class="w-7 h-7 rounded-full logo-mark flex items-center justify-center shrink-0 mt-0.5"><span class="w-3 h-3 rounded-full logo-ring block"></span></div>
+            <div class="w-7 h-7 rounded-lg logo-mark flex items-center justify-center shrink-0 mt-0.5">
+              <svg class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 19 6 22 12 19 18 12 22 5 18 2 12 5 6 12 2"/></svg>
+            </div>
             <div class="flex-1 min-w-0">
               <div class="text-[15px] text-stone-800 leading-[1.65]">${formatMsg(m.text)}</div>
               ${imgHtml}
               <div class="flex items-center flex-wrap gap-3 mt-2.5 text-[11px] text-stone-400">
-                <button data-good="${i}" class="btn-good ${fbDone} transition-colors">${m.feedback === 'good' ? '👍 Đã khen' : '👍 Hay'}</button>
+                <button data-good="${i}" class="btn-good ${m.feedback === 'good' ? 'text-emerald-700 font-semibold' : 'hover:text-stone-800'} transition-colors">${m.feedback === 'good' ? '👍 Đã khen' : '👍 Hay'}</button>
                 <button data-bad="${i}" class="btn-bad hover:text-amber-700 transition-colors">👎 Dạy lại</button>
                 <button data-spk="${i}" class="btn-spk hover:text-stone-800 transition-colors">Đọc</button>
                 <button data-cpy="${i}" class="btn-cpy hover:text-stone-800 transition-colors">Chép</button>
@@ -1005,16 +1037,7 @@
         box.querySelectorAll('.btn-good').forEach(b => b.addEventListener('click', () => {
           const m = conv.messages[Number(b.getAttribute('data-good'))];
           if (!m || m.feedback === 'good') return;
-          m.feedback = 'good';
-          state.stats.goodFeedback++;
-          if (m.brainId) {
-            const bi = state.brain.find(x => x.id === m.brainId);
-            if (bi) { bi.score = (bi.score || 1) + 0.35; saveJSON(STORAGE_KEY_BRAIN, state.brain); }
-          }
-          addXp(5);
-          saveJSON(STORAGE_KEY_CONVS, state.convs);
-          renderChat();
-          toast('Đã ghi nhớ câu trả lời này tốt (+5 XP)');
+          m.feedback = 'good'; state.stats.goodFeedback++; addXp(5); saveJSON(STORAGE_KEY_CONVS, state.convs); renderChat(); toast('Đã ghi nhận câu trả lời tốt (+5 XP)');
         }));
         box.querySelectorAll('.btn-bad').forEach(b => b.addEventListener('click', () => {
           const m = conv.messages[Number(b.getAttribute('data-bad'))];
@@ -1024,8 +1047,7 @@
           openModal('modal-correct');
         }));
 
-        const sc = document.getElementById('chat-scroll');
-        sc.scrollTop = sc.scrollHeight;
+        document.getElementById('chat-scroll').scrollTop = document.getElementById('chat-scroll').scrollHeight;
       }
 
       async function sendMessage(rawText) {
@@ -1036,45 +1058,49 @@
         const conv = getActiveConv();
         if (!conv.messages.length && text) conv.title = text.slice(0, 28) + (text.length > 28 ? '…' : '');
         conv.messages.push({ role: 'user', text: text || `Nạp tài liệu: ${file.name}` });
-        state.stats.asks++;
-        saveJSON(STORAGE_KEY_STATS, state.stats);
+        state.stats.asks++; saveJSON(STORAGE_KEY_STATS, state.stats);
 
-        state.pendingFile = null;
-        document.getElementById('file-input').value = '';
-        renderActiveChips();
-        saveJSON(STORAGE_KEY_CONVS, state.convs);
-        renderSidebar(); renderChat();
+        state.pendingFile = null; document.getElementById('file-input').value = '';
+        renderActiveChips(); saveJSON(STORAGE_KEY_CONVS, state.convs); renderSidebar(); renderChat();
 
-        state.isGenerating = true;
-        document.getElementById('btn-send').disabled = true;
+        state.isGenerating = true; document.getElementById('btn-send').disabled = true;
 
         const box = document.getElementById('chat-container');
         const typing = document.createElement('div');
-        typing.id = 'typing';
-        typing.className = 'flex items-center gap-3 fade-up';
-        typing.innerHTML = `<div class="w-7 h-7 rounded-full logo-mark flex items-center justify-center shrink-0"><span class="w-3 h-3 rounded-full logo-ring block"></span></div>
+        typing.id = 'typing'; typing.className = 'flex items-center gap-3 fade-up';
+        typing.innerHTML = `<div class="w-7 h-7 rounded-lg logo-mark flex items-center justify-center shrink-0"></div>
           <div class="flex items-center gap-1.5 py-2"><span class="w-1.5 h-1.5 rounded-full bg-stone-400 dot-1"></span><span class="w-1.5 h-1.5 rounded-full bg-stone-400 dot-2"></span><span class="w-1.5 h-1.5 rounded-full bg-stone-400 dot-3"></span></div>`;
         box.appendChild(typing);
         document.getElementById('chat-scroll').scrollTop = document.getElementById('chat-scroll').scrollHeight;
 
-        const reply = await think(text, file);
+        const reply = await think(text, file, conv.messages);
         const t = document.getElementById('typing'); if (t) t.remove();
 
-        conv.messages.push({
-          role: 'ai',
-          text: reply.text,
-          source: reply.source,
-          imageUrl: reply.imageUrl || null,
-          brainId: reply.brainId || null,
-          questionRef: reply.questionRef || text
-        });
+        conv.messages.push({ role: 'ai', text: reply.text, source: reply.source, imageUrl: reply.imageUrl || null, brainId: reply.brainId || null, questionRef: reply.questionRef || text });
         saveJSON(STORAGE_KEY_CONVS, state.convs);
-        renderChat();
-        renderBrainStats();
-
+        renderChat(); renderBrainStats();
         if (state.voiceAutoRead) speakText(reply.text);
-        state.isGenerating = false;
-        document.getElementById('btn-send').disabled = false;
+        state.isGenerating = false; document.getElementById('btn-send').disabled = false;
+      }
+
+      // --- Engine Modal ---
+      function populateEngineFields(provider) {
+        const remote = document.getElementById('eng-remote-fields');
+        remote.classList.toggle('hidden', provider === 'local');
+        if (provider === 'local') return;
+        const sel = document.getElementById('eng-model');
+        const list = PROVIDER_MODELS[provider] || [];
+        sel.innerHTML = list.map(m => `<option value="${m.id}">${escapeHtml(m.label)}</option>`).join('');
+        if (list.some(m => m.id === state.engine.model)) sel.value = state.engine.model;
+        document.getElementById('eng-guide').innerHTML = PROVIDER_GUIDES[provider] || '';
+      }
+
+      function openEngineModal() {
+        document.getElementById('eng-provider').value = state.engine.provider;
+        document.getElementById('eng-key').value = state.engine.apiKey || '';
+        document.getElementById('eng-sys').value = state.engine.systemPrompt || '';
+        populateEngineFields(state.engine.provider);
+        openModal('modal-engine');
       }
 
       function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
@@ -1082,86 +1108,83 @@
       function openSidebar() { document.getElementById('sidebar').classList.remove('-translate-x-full'); document.getElementById('sidebar-backdrop').classList.remove('hidden'); }
       function closeSidebar() { document.getElementById('sidebar').classList.add('-translate-x-full'); document.getElementById('sidebar-backdrop').classList.add('hidden'); }
 
-      // Event Bindings
+      // Bindings
       document.getElementById('btn-open-sidebar').addEventListener('click', openSidebar);
       document.getElementById('btn-close-sidebar').addEventListener('click', closeSidebar);
       document.getElementById('sidebar-backdrop').addEventListener('click', closeSidebar);
       document.getElementById('btn-new-chat').addEventListener('click', () => { createConversation(); closeSidebar(); });
       document.getElementById('btn-quick-new').addEventListener('click', () => createConversation());
-      document.getElementById('btn-header-brain').addEventListener('click', () => { renderBrainList(); openModal('modal-brain'); });
+      document.getElementById('btn-header-engine').addEventListener('click', openEngineModal);
+      document.getElementById('btn-open-engine').addEventListener('click', () => { openEngineModal(); closeSidebar(); });
       document.getElementById('btn-open-brain').addEventListener('click', () => { renderBrainList(); openModal('modal-brain'); closeSidebar(); });
       document.getElementById('btn-open-backup').addEventListener('click', () => { openModal('modal-backup'); closeSidebar(); });
 
       document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => closeModal(b.getAttribute('data-close'))));
-      ['sheet-tools', 'modal-brain', 'modal-correct', 'modal-backup', 'modal-confirm', 'modal-preview'].forEach(id => {
+      ['sheet-tools', 'modal-engine', 'modal-brain', 'modal-correct', 'modal-backup', 'modal-confirm', 'modal-preview'].forEach(id => {
         document.getElementById(id).addEventListener('click', e => { if (e.target.id === id) closeModal(id); });
       });
 
+      document.getElementById('eng-provider').addEventListener('change', e => populateEngineFields(e.target.value));
+      document.getElementById('btn-save-engine').addEventListener('click', () => {
+        const prov = document.getElementById('eng-provider').value;
+        state.engine.provider = prov;
+        state.engine.apiKey = document.getElementById('eng-key').value.trim();
+        state.engine.systemPrompt = document.getElementById('eng-sys').value.trim();
+        if (prov !== 'local') state.engine.model = document.getElementById('eng-model').value;
+        saveJSON(STORAGE_KEY_ENGINE, state.engine);
+        renderEngineBadge();
+        renderChat();
+        closeModal('modal-engine');
+        toast(prov !== 'local' && state.engine.apiKey ? `Đã kích hoạt ${shortModelName(state.engine.model)}!` : 'Đã chuyển về chế độ cục bộ');
+      });
+
       document.getElementById('btn-open-tools').addEventListener('click', () => { syncToolSheet(); openModal('sheet-tools'); });
+      document.getElementById('sheet-engine').addEventListener('click', () => { closeModal('sheet-tools'); openEngineModal(); });
       document.getElementById('sheet-attach').addEventListener('click', () => { closeModal('sheet-tools'); document.getElementById('file-input').click(); });
       document.getElementById('sheet-teach').addEventListener('click', () => { closeModal('sheet-tools'); renderBrainList(); openModal('modal-brain'); });
       document.querySelectorAll('.sheet-tool-btn').forEach(b => b.addEventListener('click', () => {
         const k = b.getAttribute('data-sheet-tool');
-        state.activeTools[k] = !state.activeTools[k];
-        syncToolSheet(); renderActiveChips();
+        state.activeTools[k] = !state.activeTools[k]; syncToolSheet(); renderActiveChips();
         if (k !== 'autoLearn') closeModal('sheet-tools');
       }));
 
       document.getElementById('teach-form').addEventListener('submit', e => {
         e.preventDefault();
-        const q = document.getElementById('teach-q');
-        const a = document.getElementById('teach-a');
-        if (!q.value.trim() || !a.value.trim()) { toast('Nhập đủ câu hỏi và câu trả lời'); return; }
-        learnItem(q.value, a.value, 'Bạn dạy');
-        addXp(15);
-        q.value = ''; a.value = '';
-        toast('Đã dạy thành công (+15 XP)');
+        const q = document.getElementById('teach-q'), a = document.getElementById('teach-a');
+        if (!q.value.trim() || !a.value.trim()) { toast('Nhập đủ chủ đề và nội dung'); return; }
+        learnItem(q.value, a.value, 'Bạn dạy'); addXp(15); q.value = ''; a.value = ''; toast('Đã lưu vào bộ não (+15 XP)');
       });
-
       document.getElementById('brain-search').addEventListener('input', e => renderBrainList(e.target.value));
       document.getElementById('btn-reset-brain').addEventListener('click', () => openModal('modal-confirm'));
       document.getElementById('btn-confirm-reset').addEventListener('click', () => {
-        state.brain = [];
-        state.stats = { xp: 0, goodFeedback: 0, asks: 0 };
-        saveJSON(STORAGE_KEY_BRAIN, state.brain);
-        saveJSON(STORAGE_KEY_STATS, state.stats);
-        renderBrainList(); renderBrainStats();
-        closeModal('modal-confirm');
-        toast('Đã làm mới bộ não');
+        state.brain = []; state.stats = { xp: 0, goodFeedback: 0, asks: 0 };
+        saveJSON(STORAGE_KEY_BRAIN, state.brain); saveJSON(STORAGE_KEY_STATS, state.stats);
+        renderBrainList(); renderBrainStats(); closeModal('modal-confirm'); toast('Đã xóa kiến thức');
       });
 
       document.getElementById('btn-save-correction').addEventListener('click', () => {
         const ans = document.getElementById('correct-a-input').value.trim();
         if (!ans) { toast('Nhập câu trả lời đúng trước'); return; }
         learnItem(state.correctTargetQuestion || 'câu hỏi mới', ans, 'Sửa từ bạn');
-        addXp(20);
-        closeModal('modal-correct');
-        toast('Đã sửa & ghi nhớ mãi (+20 XP)');
+        addXp(20); closeModal('modal-correct'); toast('Đã sửa & ghi nhớ (+20 XP)');
       });
 
-      document.getElementById('btn-copy-brain').addEventListener('click', () => {
-        copyToClipboard(JSON.stringify({ brain: state.brain, stats: state.stats }, null, 2), 'Đã sao chép bộ não JSON');
-      });
+      document.getElementById('btn-copy-brain').addEventListener('click', () => copyToClipboard(JSON.stringify({ brain: state.brain, stats: state.stats }, null, 2), 'Đã sao chép JSON'));
       document.getElementById('btn-import-brain').addEventListener('click', () => {
         try {
           const parsed = JSON.parse(document.getElementById('import-json-input').value.trim());
           if (Array.isArray(parsed.brain)) {
-            state.brain = parsed.brain;
-            if (parsed.stats) state.stats = parsed.stats;
-            saveJSON(STORAGE_KEY_BRAIN, state.brain);
-            saveJSON(STORAGE_KEY_STATS, state.stats);
-            renderBrainList(); renderBrainStats();
-            document.getElementById('import-json-input').value = '';
-            closeModal('modal-backup');
-            toast('Đã khôi phục bộ não thành công');
-          } else { toast('Mã JSON không hợp lệ'); }
+            state.brain = parsed.brain; if (parsed.stats) state.stats = parsed.stats;
+            saveJSON(STORAGE_KEY_BRAIN, state.brain); saveJSON(STORAGE_KEY_STATS, state.stats);
+            renderBrainList(); renderBrainStats(); document.getElementById('import-json-input').value = '';
+            closeModal('modal-backup'); toast('Đã khôi phục bộ não');
+          } else toast('Mã JSON không hợp lệ');
         } catch (e) { toast('Lỗi đọc JSON'); }
       });
 
       document.getElementById('btn-voice-auto').addEventListener('click', () => {
         state.voiceAutoRead = !state.voiceAutoRead;
-        const btn = document.getElementById('btn-voice-auto');
-        const ic = document.getElementById('voice-auto-icon');
+        const btn = document.getElementById('btn-voice-auto'), ic = document.getElementById('voice-auto-icon');
         if (state.voiceAutoRead) {
           btn.className = 'w-9 h-9 rounded-full flex items-center justify-center bg-stone-900 text-white transition-colors';
           ic.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>`;
@@ -1175,11 +1198,8 @@
       });
 
       document.getElementById('file-input').addEventListener('change', e => {
-        const f = e.target.files && e.target.files[0];
-        if (!f) return;
-        const r = new FileReader();
-        r.onload = () => { state.pendingFile = { name: f.name, data: r.result }; renderActiveChips(); };
-        r.readAsText(f);
+        const f = e.target.files && e.target.files[0]; if (!f) return;
+        const r = new FileReader(); r.onload = () => { state.pendingFile = { name: f.name, data: r.result }; renderActiveChips(); }; r.readAsText(f);
       });
 
       document.getElementById('btn-mic').addEventListener('click', () => {
@@ -1187,16 +1207,9 @@
         if (!SR) { toast('Trình duyệt chưa hỗ trợ micro'); return; }
         const btn = document.getElementById('btn-mic');
         if (state.isListening && state.recognition) { state.recognition.stop(); return; }
-        const rec = new SR();
-        rec.lang = 'vi-VN'; rec.interimResults = false;
-        state.recognition = rec; state.isListening = true;
-        btn.classList.add('text-amber-700', 'bg-amber-100');
-        toast('Đang lắng nghe...');
-        rec.onresult = ev => {
-          const inp = document.getElementById('chat-input');
-          inp.value = (inp.value ? inp.value + ' ' : '') + ev.results[0][0].transcript;
-          inp.dispatchEvent(new Event('input'));
-        };
+        const rec = new SR(); rec.lang = 'vi-VN'; rec.interimResults = false;
+        state.recognition = rec; state.isListening = true; btn.classList.add('text-amber-700', 'bg-amber-100'); toast('Đang lắng nghe...');
+        rec.onresult = ev => { const inp = document.getElementById('chat-input'); inp.value = (inp.value ? inp.value + ' ' : '') + ev.results[0][0].transcript; inp.dispatchEvent(new Event('input')); };
         rec.onerror = () => toast('Không nghe rõ, thử lại nhé');
         rec.onend = () => { state.isListening = false; btn.classList.remove('text-amber-700', 'bg-amber-100'); };
         rec.start();
@@ -1204,14 +1217,19 @@
 
       const chatInput = document.getElementById('chat-input');
       const chatForm = document.getElementById('chat-form');
-      chatInput.addEventListener('input', () => { if (chatInput.value) { chatInput.classList.remove('whitespace-nowrap','overflow-hidden','text-ellipsis'); } else { chatInput.classList.add('whitespace-nowrap','overflow-hidden','text-ellipsis'); } chatInput.style.height = 'auto'; chatInput.style.height = Math.min(128, chatInput.scrollHeight) + 'px'; });
+      chatInput.addEventListener('input', () => {
+        if (chatInput.value) chatInput.classList.remove('whitespace-nowrap','overflow-hidden','text-ellipsis');
+        else chatInput.classList.add('whitespace-nowrap','overflow-hidden','text-ellipsis');
+        chatInput.style.height = 'auto'; chatInput.style.height = Math.min(128, chatInput.scrollHeight) + 'px';
+      });
       chatInput.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); chatForm.requestSubmit(); } });
-      chatForm.addEventListener('submit', e => { e.preventDefault(); const t = chatInput.value; chatInput.value = ''; chatInput.style.height = 'auto'; sendMessage(t); });
+      chatForm.addEventListener('submit', e => { e.preventDefault(); const t = chatInput.value; chatInput.value = ''; chatInput.classList.add('whitespace-nowrap','overflow-hidden','text-ellipsis'); chatInput.style.height = 'auto'; sendMessage(t); });
 
       // Init
       state.convs = loadJSON(STORAGE_KEY_CONVS, []);
       state.brain = loadJSON(STORAGE_KEY_BRAIN, []);
       state.stats = Object.assign(state.stats, loadJSON(STORAGE_KEY_STATS, {}));
+      state.engine = Object.assign(state.engine, loadJSON(STORAGE_KEY_ENGINE, {}));
       if (!state.convs.length) createConversation('Cuộc trò chuyện mới');
       else state.activeConvId = state.convs[0].id;
 
