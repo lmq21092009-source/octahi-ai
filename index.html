@@ -398,6 +398,34 @@
     }
     .katex { font-size: 1.03em; color: #1C1917; }
   </style>
+<link href="https://fonts.googleapis.com/css2?family=Lora&display=swap" rel="stylesheet">
+<style>
+/* OCTA giao diện mới */
+html,body,.app-shell,footer,.header-glass{background:#fff!important}
+.ambient-bg{display:none}.header-glass{border:0!important}
+#btn-open-sidebar,#ib{width:44px;height:44px;border-radius:50%;border:1px solid #ececef;box-shadow:0 1px 10px #0001;display:flex;align-items:center;justify-content:center;flex:none}
+@media(min-width:1024px){#btn-open-sidebar{display:none}}
+.hero-logo-core,.hero-logo-stage{width:46px!important;height:46px!important;border-radius:14px}
+#chat-container h1{font:400 22px/1.4 Lora,serif!important}
+.composer-card,.composer-card:focus-within{border:1px solid #ececef;border-radius:32px;box-shadow:0 2px 16px #0000000f;transform:none}
+#tabs{display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+#tabs button{height:36px;position:relative;display:grid;place-items:center;color:#85858d}#tabs button.on{color:#161618}
+#tabs i{position:absolute;top:0;left:0;width:25%;height:36px;padding:0 18px;transition:transform .4s cubic-bezier(.32,.72,0,1)}
+#tabs i:after{content:"";display:block;height:100%;background:#f2f2f4;border-radius:20px}
+#tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:1023px){
+#sidebar{z-index:0!important;width:80%!important;background:#fff!important;border:0;transition:.45s cubic-bezier(.32,.72,0,1)!important}
+#sidebar.-translate-x-full{transform:translateX(-30px)!important;opacity:0}
+.ocol{position:relative;z-index:1;background:#fff;transition:.45s cubic-bezier(.32,.72,0,1)}
+.app-shell:has(#sidebar:not(.-translate-x-full)) .ocol{transform:translateX(80vw);border-radius:44px;box-shadow:0 0 30px #0002}
+#sidebar-backdrop{left:80%!important;background:transparent!important;backdrop-filter:none!important}}
+#ghost{position:fixed;left:24px;right:24px;top:34%;text-align:center;color:#77777f;font-size:14px;opacity:0;pointer-events:none;transform:translate(36vw,-30vh) rotate(25deg) scale(.4);transition:transform .7s cubic-bezier(.32,.72,0,1),opacity .3s}
+#ghost svg{width:48px;height:48px;margin:0 auto 10px;fill:#161618}#ghost b{display:block;color:#161618}
+body.inc #chat-container:has(.hero-logo-stage){visibility:hidden}
+body.inc:has(#chat-container .hero-logo-stage) #ghost{opacity:1;transform:none}
+body.inc #ib{background:#161618;color:#fff}
+@media(prefers-reduced-motion:reduce){#ghost,#tabs i,.ocol,#sidebar{transition:none!important}}
+</style>
 </head>
 <body class="overflow-hidden selection:bg-amber-100 selection:text-stone-900">
   <div class="app-shell flex w-full overflow-hidden relative">
@@ -586,7 +614,7 @@
       <div class="px-5 py-4 border-b border-stone-100 flex items-center justify-between">
         <div>
           <h2 class="text-base font-semibold text-stone-900">Cài đặt não AI mã nguồn mở</h2>
-          <p class="text-xs text-stone-500 mt-0.5">Dùng Llama / Qwen / DeepSeek — không dùng ChatGPT, Claude hay Gemini.</p>
+          <p class="text-xs text-stone-500 mt-0.5">Dùng Gemini hoặc các mô hình mở qua Groq, OpenRouter.</p>
         </div>
         <button data-close="modal-engine" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 flex items-center justify-center">✕</button>
       </div>
@@ -597,7 +625,8 @@
           <select id="eng-provider" class="w-full text-sm bg-stone-50 border border-stone-200 rounded-xl px-3.5 py-2.5 text-stone-900 focus:outline-none focus:border-stone-400">
             <option value="local">Cục bộ (không cần key — chỉ Wikipedia &amp; bộ nhớ)</option>
             <option value="groq">Groq (Miễn phí, siêu nhanh — khuyên dùng)</option>
-            <option value="openrouter">OpenRouter (Nhiều mô hình mở miễn phí)</option>
+            <option value="gemini">Google Gemini (khôn nhất, có gói miễn phí)</option>
+          <option value="openrouter">OpenRouter (Nhiều mô hình mở miễn phí)</option>
           </select>
         </div>
 
@@ -762,7 +791,16 @@
         { minXp: 900, name: 'Bậc thầy' }
       ];
 
-      let state = {
+      PROVIDER_ENDPOINTS.gemini = 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions';
+  PROVIDER_MODELS.gemini = [
+    { id: 'gemini-4-hydrogen', label: 'Gemini 4 Hydrogen' },
+    { id: 'gemini-helium', label: 'Gemini Helium' },
+    { id: 'gemini-3.8-flash', label: 'Gemini 3.8 Flash (dự phòng)' }
+  ];
+  PROVIDER_GUIDES.gemini = 'Lấy API Key miễn phí tại aistudio.google.com/apikey rồi dán vào ô bên dưới. Gói miễn phí có giới hạn lượt, và Google có thể dùng nội dung chat để cải thiện sản phẩm.';
+  const OCTA_SMART = '\n\nCách làm việc: đọc kỹ để hiểu đúng ý người hỏi. Với toán, lý, lập trình và câu hỏi khó, suy nghĩ từng bước và kiểm tra lại kết quả trước khi trả lời. Nêu đáp án trước, giải thích sau. Nếu câu hỏi chưa rõ thì hỏi lại một câu. Nếu không biết hoặc không chắc thì nói thẳng, không bịa.';
+
+  let state = {
         convs: [],
         activeConvId: null,
         brain: [],
@@ -784,7 +822,7 @@
       };
 
       function loadJSON(key, fb) { try { const r = localStorage.getItem(key); return r ? JSON.parse(r) : fb; } catch (e) { return fb; } }
-      function saveJSON(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
+      function saveJSON(key, val) { try { if (key === STORAGE_KEY_CONVS) val = val.filter(c => !c.inc); localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
 
       function toast(msg) {
         const el = document.getElementById('toast');
@@ -903,9 +941,9 @@
         const endpoint = PROVIDER_ENDPOINTS[state.engine.provider];
         if (!endpoint || !state.engine.apiKey) return null;
 
-        const sysPrompt = state.engine.systemPrompt + buildMemoryContext(userText);
+        const sysPrompt = state.engine.systemPrompt + OCTA_SMART + buildMemoryContext(userText);
         const msgs = [{ role: 'system', content: sysPrompt }];
-        const hist = historyMessages.slice(-10);
+        const hist = historyMessages.slice(state.engine.provider === 'gemini' ? -40 : -12);
         hist.forEach((m, idx) => {
           const isLastUserWithImg = imageDataUrl && idx === hist.length - 1 && m.role === 'user';
           if (isLastUserWithImg) {
@@ -943,7 +981,7 @@
             model: modelToUse,
             messages: msgs,
             temperature: 0.55,
-            max_tokens: 2048
+            max_tokens: state.engine.provider === 'gemini' ? 8192 : 2048
           })
         });
         if (!res.ok) {
@@ -1096,6 +1134,7 @@
             const usedModel = (imageDataUrl && state.engine.provider === 'groq') ? 'qwen/qwen3.8-27b' : state.engine.model;
             const replyText = await callOpenSourceLLM(trimmed, historyMsgs, imageDataUrl);
             addXp(imageDataUrl ? 12 : 8);
+          if (state.activeTools.autoLearn && !isInc()) octaLearn(trimmed);
             return {
               text: replyText,
               source: imageDataUrl ? `${shortModelName(usedModel)} · Ảnh` : shortModelName(usedModel),
@@ -1153,7 +1192,7 @@ Lưu ý nhỏ: hiện mình đang ở chế độ **Cục bộ** (chưa gắn Ke
         for (const it of CORE_KB) { const s = similarity(trimmed, it.q); if (s > bestCS) { bestCS = s; bestCore = it; } }
         if (bestCore && bestCS >= 0.38) { addXp(3); return { text: bestCore.a, source: 'Cơ bản', questionRef: trimmed }; }
 
-        if (state.activeTools.autoLearn) {
+        if (state.activeTools.autoLearn && !isInc()) {
           const wiki = await lookupWikipedia(trimmed);
           if (wiki) {
             const ex = wiki.extract.length > 520 ? wiki.extract.slice(0, 520).trim() + '...' : wiki.extract;
@@ -1729,7 +1768,60 @@ Lưu ý nhỏ: hiện mình đang ở chế độ **Cục bộ** (chưa gắn Ke
       renderBrainList();
       renderSidebar();
       renderChat();
-    })();
-  </script>
+      // === OCTA giao diện mới + tự học ===
+  function isInc() { return !!(getActiveConv() || {}).inc; }
+  async function octaLearn(text) {
+    if (!text) return;
+    try {
+      const sys = 'Từ tin nhắn của người dùng, rút ra tối đa 2 điều có ích lâu dài: họ tự kể về mình, cách họ muốn được trả lời, hoặc điều họ dạy hay sửa. Không lưu mật khẩu, API key, số giấy tờ, số tài khoản. Mỗi điều một dòng bắt đầu bằng "- ". Không có thì trả lời KHÔNG.';
+      const r = await fetch(PROVIDER_ENDPOINTS[state.engine.provider], { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + state.engine.apiKey }, body: JSON.stringify({ model: state.engine.model, messages: [{ role: 'system', content: sys }, { role: 'user', content: text }] }) });
+      const d = await r.json();
+      d.choices[0].message.content.replace(/<think>[\s\S]*?<\/think>/g, '').split('\n').filter(l => l.startsWith('- ')).slice(0, 2).forEach(l => {
+        const f = l.slice(2).trim();
+        if (f) { learnItem(f, f, 'Tự học'); toast('Đã nhớ: ' + f); }
+      });
+    } catch (e) {}
+  }
+  (function () {
+    const $ = id => document.getElementById(id);
+    document.querySelector('header.header-glass').parentElement.classList.add('ocol');
+    const ib = document.createElement('button');
+    ib.id = 'ib'; ib.type = 'button'; ib.ariaLabel = 'Ẩn danh';
+    ib.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12s3-6 9-6 9 6 9 6-3 6-9 6-9-6-9-6zM4 20L20 4"/></svg>';
+    $('btn-voice-auto').before(ib);
+    document.body.insertAdjacentHTML('beforeend', '<div id="ghost"><svg viewBox="0 0 48 48"><path d="M8 24a16 16 0 0132 0v9q0 9 5 8-4 7-9 0-3-5-3 1-3 7-6 0-3-7-6 0-3 7-6 0 0-6-3-1-5 7-9 0 5 1 5-8z"/><g fill="#fff"><circle cx="19" cy="22" r="3"/><circle cx="29" cy="22" r="3"/></g></svg><b>Ẩn danh</b>Đoạn chat này không được lưu vào lịch sử và không dùng để tự học.</div>');
+    const tabs = document.createElement('nav');
+    tabs.id = 'tabs'; tabs.innerHTML = '<i></i>';
+    const open = id => !$(id).classList.contains('hidden');
+    const sync = () => {
+      document.body.classList.toggle('inc', isInc());
+      const n = open('modal-brain') ? 1 : !$('sidebar').classList.contains('-translate-x-full') && innerWidth < 1024 ? 2 : open('modal-engine') ? 3 : 0;
+      tabs.firstChild.style.transform = 'translateX(' + n * 100 + '%)';
+      tabs.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === n));
+    };
+    [['Chat', 'M4 5h16v11H9l-5 4z'], ['Bộ não', 'M12 3a9 9 0 100 18 9 9 0 000-18zM8 12h8M12 8v8', 'btn-open-brain'], ['Lịch sử', 'M12 7v5l3 2M12 3a9 9 0 100 18 9 9 0 000-18z', 'btn-open-sidebar'], ['Cài đặt', 'M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4', 'btn-open-engine']].forEach(([name, d, target]) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.ariaLabel = name; b.innerHTML = '<svg viewBox="0 0 24 24"><path d="' + d + '"/></svg>';
+      if (target) b.onclick = e => { e.stopPropagation(); $(target).click(); setTimeout(sync, 50); };
+      tabs.append(b);
+    });
+    $('chat-form').parentElement.append(tabs);
+    ib.onclick = () => {
+      if (state.isGenerating) return;
+      if (isInc()) {
+        state.convs = state.convs.filter(c => !c.inc);
+        if (!state.convs.length) createConversation();
+        else { state.activeConvId = state.convs[0].id; renderSidebar(); renderChat(); }
+      } else {
+        createConversation('Ẩn danh');
+        getActiveConv().inc = true;
+        saveJSON(STORAGE_KEY_CONVS, state.convs);
+      }
+    };
+    document.addEventListener('click', () => setTimeout(sync, 50));
+    sync();
+  })();
+})();
+</script>
 </body>
 </html>
